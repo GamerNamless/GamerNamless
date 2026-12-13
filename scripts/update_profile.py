@@ -355,6 +355,26 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
     contribs = stats["total_contributions"]
 
     return f"""<svg width="880" height="214" viewBox="0 0 880 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes fadeSlide {{
+      from {{ opacity: 0; transform: translateY(6px); }}
+      to {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes shimmer {{
+      0%, 100% {{ opacity: 0.85; }}
+      50% {{ opacity: 1; }}
+    }}
+    @keyframes pulseDot {{
+      0%, 100% {{ opacity: 1; transform: scale(1); }}
+      50% {{ opacity: 0.35; transform: scale(0.85); }}
+    }}
+    .h-title {{ animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .h-sub {{ animation: fadeSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }}
+    .h-cmd {{ animation: fadeSlide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }}
+    .h-pills {{ animation: fadeSlide 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }}
+    .h-bar {{ animation: shimmer 4s ease-in-out infinite; }}
+    .h-dot {{ transform-origin: 684px 30px; animation: pulseDot 2.2s ease-in-out infinite; }}
+  </style>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="214" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0b101b"/>
@@ -378,7 +398,7 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
 
   <rect x="1" y="1" width="878" height="212" rx="16" fill="url(#bgGrad)" stroke="#26334a" stroke-width="1.5"/>
   <rect x="2" y="2" width="876" height="210" rx="15" fill="url(#grid)"/>
-  <rect x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
+  <rect class="h-bar" x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
 
   <circle cx="760" cy="80" r="110" fill="#0ea5e9" opacity="0.06"/>
   <circle cx="140" cy="70" r="95" fill="#22c55e" opacity="0.05"/>
@@ -391,18 +411,16 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
 
   <!-- Live status badge -->
   <rect x="668" y="18" width="180" height="24" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
-  <circle cx="684" cy="30" r="4" fill="#22c55e">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
+  <circle class="h-dot" cx="684" cy="30" r="4" fill="#22c55e"/>
   <text x="696" y="34" fill="#94a3b8" font-family="'Cascadia Mono','Consolas',monospace" font-size="11">AUTO-SYNC · ACTIVE</text>
 
   <!-- Title & Bio -->
-  <text x="34" y="88" fill="url(#titleGrad)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.4">{esc(USERNAME)}</text>
-  <text x="36" y="116" fill="#cbd5e1" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Linux · Open Source · Pet-Projects · Automation</text>
-  <text x="36" y="140" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">$ echo "making useful things for fun and sharing them openly"</text>
+  <text class="h-title" x="34" y="88" fill="url(#titleGrad)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.4">{esc(USERNAME)}</text>
+  <text class="h-sub" x="36" y="116" fill="#cbd5e1" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Linux · Open Source · Pet-Projects · Automation</text>
+  <text class="h-cmd" x="36" y="140" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">$ echo "making useful things for fun and sharing them openly"</text>
 
   <!-- Full-width balanced metric pills -->
-  <g font-family="'Cascadia Mono','Consolas',monospace" font-size="11.5">
+  <g class="h-pills" font-family="'Cascadia Mono','Consolas',monospace" font-size="11.5">
     <rect x="34" y="162" width="144" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
     <text x="48" y="181" fill="#94a3b8">REPOS:</text>
     <text x="102" y="181" fill="#38bdf8" font-weight="700">{repos_cnt}</text>
@@ -437,10 +455,13 @@ def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) 
         row_i = idx // 3
         tx = 28 + col_i * 138
         ty = 56 + row_i * 64
+        delay = 0.05 * idx
         tiles_svg.append(
-            f'  <rect x="{tx}" y="{ty}" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>\n'
-            f'  <text x="{tx + 12}" y="{ty + 20}" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="9.5" font-weight="700">{esc(label)}</text>\n'
-            f'  <text x="{tx + 12}" y="{ty + 43}" fill="{col}" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="18" font-weight="800">{esc(val)}</text>'
+            f'  <g class="s-tile" style="animation-delay:{delay:.2f}s">\n'
+            f'    <rect x="{tx}" y="{ty}" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>\n'
+            f'    <text x="{tx + 12}" y="{ty + 20}" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="9.5" font-weight="700">{esc(label)}</text>\n'
+            f'    <text x="{tx + 12}" y="{ty + 43}" fill="{col}" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="18" font-weight="800">{esc(val)}</text>\n'
+            f'  </g>'
         )
 
     bar_x = 472
@@ -459,15 +480,29 @@ def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) 
 
         ry = 94 + i * 20
         fill_w = max(4, round((pct / 100.0) * 185))
+        ldelay = 0.07 * i
         lang_rows.append(
             f'  <circle cx="480" cy="{ry - 4}" r="4.5" fill="{lcol}"/>\n'
             f'  <text x="494" y="{ry}" fill="#e2e8f0" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12" font-weight="600">{esc(lname)}</text>\n'
             f'  <rect x="602" y="{ry - 8}" width="185" height="7" rx="3.5" fill="#131c2e"/>\n'
-            f'  <rect x="602" y="{ry - 8}" width="{fill_w}" height="7" rx="3.5" fill="{lcol}"/>\n'
+            f'  <rect class="l-bar" style="animation-delay:{ldelay:.2f}s" x="602" y="{ry - 8}" width="{fill_w}" height="7" rx="3.5" fill="{lcol}"/>\n'
             f'  <text x="848" y="{ry}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11">{pct:.1f}%</text>'
         )
 
     return f"""<svg width="880" height="208" viewBox="0 0 880 208" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes tileIn {{
+      from {{ opacity: 0; transform: translateY(5px); }}
+      to {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes growX {{
+      from {{ transform: scaleX(0); opacity: 0.4; }}
+      to {{ transform: scaleX(1); opacity: 1; }}
+    }}
+    .s-tile {{ animation: tileIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .l-bar {{ transform-box: fill-box; transform-origin: left center; animation: growX 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .l-stack {{ transform-box: fill-box; transform-origin: left center; animation: growX 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+  </style>
   <defs>
     <clipPath id="langBarClip">
       <rect x="472" y="58" width="378" height="12" rx="6"/>
@@ -486,7 +521,7 @@ def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) 
   <text x="848" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">PUBLIC REPOS</text>
 
   <rect x="472" y="58" width="378" height="12" rx="6" fill="#131c2e"/>
-  <g clip-path="url(#langBarClip)">
+  <g class="l-stack" clip-path="url(#langBarClip)">
 {chr(10).join(lang_segs)}
   </g>
 
@@ -551,8 +586,9 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
             col = cell_color(cnt)
             stroke = "#21262d" if cnt == 0 else col
             if cnt > 0:
+                pdelay = (wi % 7) * 0.32 + wd * 0.14
                 cells_svg.append(
-                    f'  <rect x="{x}" y="{y}" width="{sq}" height="{sq}" rx="2.5" fill="{col}" stroke="{stroke}" stroke-width="0.6">'
+                    f'  <rect class="hm-active" style="animation-delay:{pdelay:.2f}s" x="{x}" y="{y}" width="{sq}" height="{sq}" rx="2.5" fill="{col}" stroke="{stroke}" stroke-width="0.6">'
                     f'<title>{esc(d["date"])}: {cnt} вклад(ов)</title></rect>'
                 )
             else:
@@ -577,6 +613,18 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
     )
 
     return f"""<svg width="880" height="208" viewBox="0 0 880 208" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes hmGridIn {{
+      from {{ opacity: 0; }}
+      to {{ opacity: 1; }}
+    }}
+    @keyframes hmGlow {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.62; }}
+    }}
+    .hm-grid {{ animation: hmGridIn 0.65s ease-out both; }}
+    .hm-active {{ animation: hmGlow 3.2s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="878" height="206" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
 
   <text x="26" y="34" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Календарь активности</text>
@@ -584,7 +632,9 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
 
 {chr(10).join(month_labels_svg)}
 {day_labels_svg}
+  <g class="hm-grid">
 {chr(10).join(cells_svg)}
+  </g>
 
   <text x="26" y="192" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
   <text x="718" y="192" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">Меньше</text>
@@ -603,29 +653,44 @@ def build_projects_svg(repos: list[dict[str, Any]]) -> str:
         cx = 24 + col * 422
         cy = 54 + row * 94
         name = r["name"]
-        desc = (r.get("description") or "").strip() or REPO_FALLBACK_DESC.get(
-            name, "Публичный проект на GitHub"
-        )
-        if desc.startswith("RU: "):
-            desc = desc[4:].split("EN:")[0].strip()
+        raw_desc = (r.get("description") or "").strip()
+        if raw_desc.startswith("RU: "):
+            desc = REPO_FALLBACK_DESC.get(name) or raw_desc[4:].split("EN:")[0].strip()
+        else:
+            desc = raw_desc or REPO_FALLBACK_DESC.get(name, "Публичный проект на GitHub")
         desc = truncate(desc, 56)
         lang_obj = r.get("primaryLanguage") or {}
         lname = lang_obj.get("name") or "Code"
         lcol = DARK_LANG_OVERRIDES.get(lname) or lang_obj.get("color") or LANG_COLORS_FALLBACK.get(lname, "#38bdf8")
         stars = r.get("stargazerCount", 0)
         pushed = format_date_short(r.get("pushedAt") or r.get("updatedAt"))
+        cdelay = 0.08 * idx
 
         cards.append(
-            f'  <rect x="{cx}" y="{cy}" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>\n'
-            f'  <text x="{cx + 16}" y="{cy + 26}" fill="#38bdf8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="14.5" font-weight="700">{esc(name)}</text>\n'
-            f'  <text x="{cx + 394}" y="{cy + 25}" text-anchor="end" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="10.5">upd {esc(pushed)}</text>\n'
-            f'  <text x="{cx + 16}" y="{cy + 47}" fill="#94a3b8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12">{esc(desc)}</text>\n'
-            f'  <circle cx="{cx + 21}" cy="{cy + 65}" r="4.5" fill="{lcol}"/>\n'
-            f'  <text x="{cx + 32}" y="{cy + 69}" fill="#cbd5e1" font-family="\'Cascadia Mono\',monospace" font-size="11">{esc(lname)}</text>\n'
-            f'  <text x="{cx + 394}" y="{cy + 69}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11">★ {stars}</text>'
+            f'  <g class="p-card" style="animation-delay:{cdelay:.2f}s">\n'
+            f'    <rect x="{cx}" y="{cy}" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>\n'
+            f'    <text x="{cx + 16}" y="{cy + 26}" fill="#38bdf8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="14.5" font-weight="700">{esc(name)}</text>\n'
+            f'    <text x="{cx + 394}" y="{cy + 25}" text-anchor="end" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="10.5">upd {esc(pushed)}</text>\n'
+            f'    <text x="{cx + 16}" y="{cy + 47}" fill="#94a3b8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12">{esc(desc)}</text>\n'
+            f'    <circle class="p-dot" cx="{cx + 21}" cy="{cy + 65}" r="4.5" fill="{lcol}"/>\n'
+            f'    <text x="{cx + 32}" y="{cy + 69}" fill="#cbd5e1" font-family="\'Cascadia Mono\',monospace" font-size="11">{esc(lname)}</text>\n'
+            f'    <text x="{cx + 394}" y="{cy + 69}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11">★ {stars}</text>\n'
+            f'  </g>'
         )
 
     return f"""<svg width="880" height="248" viewBox="0 0 880 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes cardIn {{
+      from {{ opacity: 0; transform: translateY(7px); }}
+      to {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes dotPulse {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.55; }}
+    }}
+    .p-card {{ animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .p-dot {{ animation: dotPulse 3s ease-in-out infinite; }}
+  </style>
   <rect x="1" y="1" width="878" height="246" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
   <text x="24" y="34" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Актуальные проекты</text>
   <text x="854" y="34" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">AUTO-SORTED BY LAST PUSH</text>

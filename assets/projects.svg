@@ -1,33 +1,53 @@
 <svg width="880" height="248" viewBox="0 0 880 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .p-card { animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .p-dot { animation: dotPulse 3s ease-in-out infinite; }
+  </style>
   <rect x="1" y="1" width="878" height="246" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
   <text x="24" y="34" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Актуальные проекты</text>
   <text x="854" y="34" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">AUTO-SORTED BY LAST PUSH</text>
-  <rect x="24" y="54" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
-  <text x="40" y="80" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">ansi-studio</text>
-  <text x="418" y="79" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 13.12.2026</text>
-  <text x="40" y="101" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">HiDPI-редактор TrueColor ANSI-графики для консоли</text>
-  <circle cx="45" cy="119" r="4.5" fill="#3572A5"/>
-  <text x="56" y="123" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">Python</text>
-  <text x="418" y="123" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
-  <rect x="446" y="54" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
-  <text x="462" y="80" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">TTL-custom</text>
-  <text x="840" y="79" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 20.10.2026</text>
-  <text x="462" y="101" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">Утилита настройки сетевых параметров и TTL</text>
-  <circle cx="467" cy="119" r="4.5" fill="#3572A5"/>
-  <text x="478" y="123" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">Python</text>
-  <text x="840" y="123" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
-  <rect x="24" y="148" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
-  <text x="40" y="174" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">StreamHub</text>
-  <text x="418" y="173" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 04.10.2026</text>
-  <text x="40" y="195" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">Автономная панель донатов и OBS-оверлей на Electron: пе…</text>
-  <circle cx="45" cy="213" r="4.5" fill="#f1e05a"/>
-  <text x="56" y="217" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">JavaScript</text>
-  <text x="418" y="217" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
-  <rect x="446" y="148" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
-  <text x="462" y="174" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">Minecraft-Picture-Generator</text>
-  <text x="840" y="173" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 20.09.2026</text>
-  <text x="462" y="195" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">Веб-генератор пиксель-арта и картин для Minecraft</text>
-  <circle cx="467" cy="213" r="4.5" fill="#e34c26"/>
-  <text x="478" y="217" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">HTML</text>
-  <text x="840" y="217" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
+  <g class="p-card" style="animation-delay:0.00s">
+    <rect x="24" y="54" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
+    <text x="40" y="80" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">ansi-studio</text>
+    <text x="418" y="79" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 13.12.2026</text>
+    <text x="40" y="101" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">HiDPI-редактор TrueColor ANSI-графики для консоли</text>
+    <circle class="p-dot" cx="45" cy="119" r="4.5" fill="#3572A5"/>
+    <text x="56" y="123" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">Python</text>
+    <text x="418" y="123" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
+  </g>
+  <g class="p-card" style="animation-delay:0.08s">
+    <rect x="446" y="54" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
+    <text x="462" y="80" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">TTL-custom</text>
+    <text x="840" y="79" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 20.10.2026</text>
+    <text x="462" y="101" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">Утилита настройки сетевых параметров и TTL</text>
+    <circle class="p-dot" cx="467" cy="119" r="4.5" fill="#3572A5"/>
+    <text x="478" y="123" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">Python</text>
+    <text x="840" y="123" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
+  </g>
+  <g class="p-card" style="animation-delay:0.16s">
+    <rect x="24" y="148" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
+    <text x="40" y="174" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">StreamHub</text>
+    <text x="418" y="173" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 04.10.2026</text>
+    <text x="40" y="195" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">Панель донатов и OBS-оверлей на Electron в реальном вре…</text>
+    <circle class="p-dot" cx="45" cy="213" r="4.5" fill="#f1e05a"/>
+    <text x="56" y="217" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">JavaScript</text>
+    <text x="418" y="217" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
+  </g>
+  <g class="p-card" style="animation-delay:0.24s">
+    <rect x="446" y="148" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>
+    <text x="462" y="174" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="14.5" font-weight="700">Minecraft-Picture-Generator</text>
+    <text x="840" y="173" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">upd 20.09.2026</text>
+    <text x="462" y="195" fill="#94a3b8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12">Веб-генератор пиксель-арта и картин для Minecraft</text>
+    <circle class="p-dot" cx="467" cy="213" r="4.5" fill="#e34c26"/>
+    <text x="478" y="217" fill="#cbd5e1" font-family="'Cascadia Mono',monospace" font-size="11">HTML</text>
+    <text x="840" y="217" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">★ 0</text>
+  </g>
 </svg>
