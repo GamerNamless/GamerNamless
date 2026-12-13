@@ -13,22 +13,22 @@
 
   <rect x="28" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="40" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
-  <text x="40" y="99" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">33</text>
+  <text x="40" y="99" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">35</text>
   <rect x="166" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="178" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">КОММИТЫ (ГОД)</text>
-  <text x="178" y="99" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">21</text>
+  <text x="178" y="99" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">23</text>
   <rect x="304" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="316" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ТЕКУЩИЙ СТРИК</text>
   <text x="316" y="99" fill="#f59e0b" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
   <rect x="28" y="120" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="40" y="140" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕКОРД СТРИКА</text>
-  <text x="40" y="163" fill="#a855f7" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
+  <text x="40" y="163" fill="#a855f7" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">2 дн.</text>
   <rect x="166" y="120" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="178" y="140" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕПОЗИТОРИИ</text>
   <text x="178" y="163" fill="#60a5fa" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">5</text>
   <rect x="304" y="120" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="316" y="140" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">АКТИВНЫХ ДНЕЙ</text>
-  <text x="316" y="163" fill="#39d353" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">7</text>
+  <text x="316" y="163" fill="#39d353" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">8</text>
 
   <text x="472" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
   <text x="848" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">PUBLIC REPOS</text>
