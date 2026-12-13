@@ -92,7 +92,7 @@
 <img src="https://img.shields.io/github/followers/GamerNamless?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
 <img src="https://img.shields.io/badge/PUBLIC%20REPOS-5-6366f1?style=for-the-badge" alt="Public Repos" />
-<img src="https://img.shields.io/badge/ACTIVE%20DAYS-8-10b981?style=for-the-badge" alt="Active Days" />
+<img src="https://img.shields.io/badge/ACTIVE%20DAYS-7-10b981?style=for-the-badge" alt="Active Days" />
 <img src="https://img.shields.io/badge/ON%20GITHUB-314%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
 </div>
