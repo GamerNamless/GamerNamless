@@ -53,7 +53,7 @@
 
     <rect x="212" y="162" width="204" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
     <text x="228" y="181" fill="#94a3b8">CONTRIBS:</text>
-    <text x="304" y="181" fill="#22c55e" font-weight="700">26</text>
+    <text x="304" y="181" fill="#22c55e" font-weight="700">27</text>
 
     <rect x="428" y="162" width="194" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
     <text x="444" y="181" fill="#94a3b8">MAIN LANG:</text>

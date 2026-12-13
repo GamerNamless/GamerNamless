@@ -13,10 +13,10 @@
 
   <rect x="28" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="40" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
-  <text x="40" y="99" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">26</text>
+  <text x="40" y="99" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">27</text>
   <rect x="166" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="178" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">КОММИТЫ (ГОД)</text>
-  <text x="178" y="99" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">20</text>
+  <text x="178" y="99" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">21</text>
   <rect x="304" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
   <text x="316" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ТЕКУЩИЙ СТРИК</text>
   <text x="316" y="99" fill="#f59e0b" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
