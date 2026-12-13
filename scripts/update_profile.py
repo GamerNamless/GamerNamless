@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+"""Generate dynamic animated SVG profile cards and update README.md from GitHub API."""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+ASSETS_DIR = ROOT_DIR / "assets"
+README_PATH = ROOT_DIR / "README.md"
+
+USERNAME = os.environ.get("GITHUB_ACTOR") or "GamerNamless"
+MSK_TZ = timezone(timedelta(hours=3))
+
+REPO_FALLBACK_DESC = {
+    "ansi-studio": "HiDPI-редактор TrueColor ANSI-графики для консоли",
+    "TTL-custom": "Утилита настройки сетевых параметров и TTL",
+    "Minecraft-Picture-Generator": "Веб-генератор пиксель-арта и картин для Minecraft",
+    "StreamHub": "Панель донатов и OBS-оверлей на Electron в реальном времени",
+}
+
+DARK_LANG_OVERRIDES = {
+    "PowerShell": "#5391FE",
+}
+
+LANG_COLORS_FALLBACK = {
+    "Python": "#3572A5",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Shell": "#89e051",
+    "PowerShell": "#012456",
+    "Batchfile": "#C1F12E",
+}
+
+
+def get_token() -> str | None:
+    tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if tok:
+        return tok.strip()
+    gh_bin = shutil.which("gh") or (
+        r"C:\Program Files\GitHub CLI\gh.exe"
+        if Path(r"C:\Program Files\GitHub CLI\gh.exe").exists()
+        else None
+    )
+    if gh_bin:
+        try:
+            res = subprocess.run(
+                [gh_bin, "auth", "token"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                return res.stdout.strip()
+        except Exception:
+            pass
+    return None
+
+
+def http_json(url: str, *, token: str | None = None, payload: dict[str, Any] | None = None) -> Any:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": f"{USERNAME}-profile-updater",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_profile_data(login: str, token: str | None) -> dict[str, Any]:
+    if token:
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            login
+            name
+            bio
+            createdAt
+            followers { totalCount }
+            following { totalCount }
+            repositories(
+              first: 50,
+              ownerAffiliations: OWNER,
+              isFork: false,
+              privacy: PUBLIC,
+              orderBy: {field: PUSHED_AT, direction: DESC}
+            ) {
+              totalCount
+              nodes {
+                name
+                description
+                url
+                stargazerCount
+                forkCount
+                updatedAt
+                pushedAt
+                primaryLanguage { name color }
+                languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
+                  edges {
+                    size
+                    node { name color }
+                  }
+                }
+              }
+            }
+            contributionsCollection {
+              totalCommitContributions
+              totalPullRequestContributions
+              totalIssueContributions
+              restrictedContributionsCount
+              contributionCalendar {
+                totalContributions
+                weeks {
+                  contributionDays {
+                    contributionCount
+                    date
+                  }
+                }
+              }
+            }
+          }
+        }
+        """
+        gql = http_json(
+            "https://api.github.com/graphql",
+            token=token,
+            payload={"query": query, "variables": {"login": login}},
+        )
+        if "errors" in gql:
+            raise RuntimeError(f"GraphQL errors: {gql['errors']}")
+        user = gql["data"]["user"]
+    else:
+        u = http_json(f"https://api.github.com/users/{login}")
+        repos = http_json(f"https://api.github.com/users/{login}/repos?per_page=50&sort=pushed")
+        user = {
+            "login": u["login"],
+            "name": u.get("name"),
+            "bio": u.get("bio"),
+            "createdAt": u.get("created_at"),
+            "followers": {"totalCount": u.get("followers", 0)},
+            "following": {"totalCount": u.get("following", 0)},
+            "repositories": {
+                "totalCount": u.get("public_repos", len(repos)),
+                "nodes": [
+                    {
+                        "name": r["name"],
+                        "description": r.get("description") or "",
+                        "url": r["html_url"],
+                        "stargazerCount": r.get("stargazers_count", 0),
+                        "forkCount": r.get("forks_count", 0),
+                        "updatedAt": r.get("updated_at"),
+                        "pushedAt": r.get("pushed_at"),
+                        "primaryLanguage": (
+                            {
+                                "name": r["language"],
+                                "color": LANG_COLORS_FALLBACK.get(r["language"], "#38bdf8"),
+                            }
+                            if r.get("language")
+                            else None
+                        ),
+                        "languages": {"edges": []},
+                    }
+                    for r in repos
+                    if not r.get("fork")
+                ],
+            },
+            "contributionsCollection": {
+                "totalCommitContributions": 0,
+                "totalPullRequestContributions": 0,
+                "totalIssueContributions": 0,
+                "restrictedContributionsCount": 0,
+                "contributionCalendar": {"totalContributions": 0, "weeks": []},
+            },
+        }
+
+    try:
+        events = http_json(f"https://api.github.com/users/{login}/events/public?per_page=15", token=token)
+    except Exception:
+        events = []
+
+    return {"user": user, "events": events}
+
+
+def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int, list[int]]:
+    days: list[tuple[str, int]] = []
+    for w in weeks:
+        for d in w.get("contributionDays", []):
+            days.append((d["date"], int(d["contributionCount"])))
+    days.sort(key=lambda x: x[0])
+
+    longest = 0
+    cur = 0
+    for _, cnt in days:
+        if cnt > 0:
+            cur += 1
+            if cur > longest:
+                longest = cur
+        else:
+            cur = 0
+
+    current_streak = 0
+    if days:
+        # Allow today (last element) to be 0 if user hasn't pushed yet today, check from yesterday
+        idx = len(days) - 1
+        if days[idx][1] == 0 and idx > 0:
+            idx -= 1
+        while idx >= 0 and days[idx][1] > 0:
+            current_streak += 1
+            idx -= 1
+
+    weekly_totals = [
+        sum(int(d["contributionCount"]) for d in w.get("contributionDays", []))
+        for w in weeks[-16:]
+    ]
+    return current_streak, longest, weekly_totals
+
+
+def aggregate_languages(repos: list[dict[str, Any]]) -> list[tuple[str, str, float]]:
+    totals: dict[str, int] = {}
+    colors: dict[str, str] = {}
+    for r in repos:
+        if r["name"].lower() == USERNAME.lower():
+            continue
+        edges = r.get("languages", {}).get("edges", [])
+        if edges:
+            for e in edges:
+                name = e["node"]["name"]
+                col = DARK_LANG_OVERRIDES.get(name) or e["node"].get("color") or LANG_COLORS_FALLBACK.get(name, "#38bdf8")
+                totals[name] = totals.get(name, 0) + int(e["size"])
+                colors[name] = col
+        elif r.get("primaryLanguage"):
+            name = r["primaryLanguage"]["name"]
+            col = DARK_LANG_OVERRIDES.get(name) or r["primaryLanguage"].get("color") or LANG_COLORS_FALLBACK.get(name, "#38bdf8")
+            totals[name] = totals.get(name, 0) + 1000
+            colors[name] = col
+
+    grand = sum(totals.values()) or 1
+    ranked = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
+    top = ranked[:5]
+    other = sum(v for _, v in ranked[5:])
+    out = [(name, colors[name], (sz / grand) * 100.0) for name, sz in top]
+    if other > 0:
+        out.append(("Other", "#64748b", (other / grand) * 100.0))
+    return out
+
+
+def esc(text: str) -> str:
+    return html.escape(text, quote=True)
+
+
+def truncate(text: str, max_len: int) -> str:
+    text = " ".join((text or "").split())
+    if len(text) <= max_len:
+        return text
+    return text[: max_len - 1].rstrip() + "…"
+
+
+def format_date_short(iso_str: str | None) -> str:
+    if not iso_str:
+        return "—"
+    try:
+        dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00")).astimezone(MSK_TZ)
+        return dt.strftime("%d.%m.%Y")
+    except Exception:
+        return iso_str[:10]
+
+
+def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
+    # TrueColor mini ANSI pixel 'A' / rainbow blocks motif on right side of hero banner
+    ansi_pixels = [
+        (2, 0, "#f59e0b"), (3, 0, "#ef476f"),
+        (1, 1, "#eab308"), (2, 1, "#f59e0b"), (3, 1, "#ef476f"), (4, 1, "#f43f5e"),
+        (1, 2, "#84cc16"), (2, 2, "#a3e635"), (3, 2, "#fb923c"), (4, 2, "#fb7185"),
+        (0, 3, "#22c55e"), (1, 3, "#34d399"), (2, 3, "#38bdf8"), (3, 3, "#818cf8"), (4, 3, "#a855f7"), (5, 3, "#c084fc"),
+        (0, 4, "#10b981"), (1, 4, "#06b6d4"), (4, 4, "#6366f1"), (5, 4, "#8b5cf6"),
+        (0, 5, "#38bdf8"), (1, 5, "#60a5fa"), (4, 5, "#3b82f6"), (5, 5, "#6366f1"),
+    ]
+    px_rects = "\n".join(
+        f'    <rect x="{732 + x * 18}" y="{54 + y * 18}" width="16" height="16" rx="3" fill="{col}" opacity="0.92">'
+        f'<animate attributeName="opacity" values="0.72;1;0.72" dur="{2.2 + (x + y) * 0.25:.2f}s" repeatCount="indefinite"/></rect>'
+        for x, y, col in ansi_pixels
+    )
+
+    updated_lbl = now_msk.strftime("%d.%m.%Y %H:%M MSK")
+    top_lang = esc(stats["top_lang"])
+    repos_cnt = stats["public_repos"]
+    contribs = stats["total_contributions"]
+
+    return f"""<svg width="880" height="220" viewBox="0 0 880 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="28%" stop-color="#ef476f"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="82%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="42" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="218" rx="16" fill="url(#bgGrad)" stroke="#26334a" stroke-width="1.5"/>
+  <rect x="2" y="2" width="876" height="216" rx="15" fill="url(#grid)"/>
+  <rect x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
+
+  <!-- Decorative glow -->
+  <circle cx="775" cy="110" r="88" fill="#38bdf8" opacity="0.06"/>
+  <circle cx="140" cy="70" r="95" fill="#8b5cf6" opacity="0.06"/>
+
+  <!-- Terminal dots + prompt -->
+  <circle cx="34" cy="30" r="5" fill="#ef4444"/>
+  <circle cx="52" cy="30" r="5" fill="#f59e0b"/>
+  <circle cx="70" cy="30" r="5" fill="#22c55e"/>
+  <text x="88" y="34" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12">~/github/{esc(USERNAME)} — zsh</text>
+
+  <!-- Live pulse badge -->
+  <rect x="520" y="18" width="176" height="24" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
+  <circle cx="536" cy="30" r="4" fill="#22c55e">
+    <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="547" y="34" fill="#94a3b8" font-family="'Cascadia Mono','Consolas',monospace" font-size="11">AUTO-SYNC · ACTIVE</text>
+
+  <!-- Name & Subtitle -->
+  <text x="34" y="88" fill="url(#titleGrad)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.5">{esc(USERNAME)}</text>
+  <text x="36" y="118" fill="#cbd5e1" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Python &amp; Desktop Tools · Automation · Stream Overlays · Terminal Graphics</text>
+  <text x="36" y="143" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">&gt; building clean utilities, PySide6 apps &amp; real-time tools for Windows / Linux</text>
+
+  <!-- Metric Pills -->
+  <g font-family="'Cascadia Mono','Consolas',monospace" font-size="11.5">
+    <rect x="34" y="164" width="142" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="48" y="183" fill="#94a3b8">REPOS:</text>
+    <text x="100" y="183" fill="#38bdf8" font-weight="700">{repos_cnt}</text>
+
+    <rect x="186" y="164" width="184" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="200" y="183" fill="#94a3b8">CONTRIBS:</text>
+    <text x="274" y="183" fill="#22c55e" font-weight="700">{contribs}</text>
+
+    <rect x="380" y="164" width="174" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="394" y="183" fill="#94a3b8">TOP:</text>
+    <text x="432" y="183" fill="#f59e0b" font-weight="700">{top_lang}</text>
+
+    <rect x="564" y="164" width="152" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="576" y="183" fill="#64748b" font-size="10.5">{esc(updated_lbl)}</text>
+  </g>
+
+  <!-- Animated TrueColor ANSI art block -->
+  <g>
+    <rect x="724" y="42" width="124" height="134" rx="12" fill="#090d16" stroke="#24324a"/>
+{px_rects}
+    <text x="786" y="194" text-anchor="middle" fill="#64748b" font-family="'Cascadia Mono','Consolas',monospace" font-size="10.5">TRUECOLOR 24-BIT</text>
+  </g>
+</svg>
+"""
+
+
+def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]], weekly: list[int]) -> str:
+    # Left panel: 6 metric tiles + 16-week sparkline bars
+    metrics = [
+        ("ВСЕГО ВКЛАДОВ", str(stats["total_contributions"]), "#38bdf8"),
+        ("КОММИТЫ (ГОД)", str(stats["commits"]), "#22c55e"),
+        ("ТЕКУЩИЙ СТРИК", f"{stats['current_streak']} дн.", "#f59e0b"),
+        ("РЕКОРД СТРИКА", f"{stats['longest_streak']} дн.", "#a855f7"),
+        ("РЕПОЗИТОРИИ", str(stats["public_repos"]), "#60a5fa"),
+        ("ЗВЁЗДЫ", str(stats["stars"]), "#fb7185"),
+    ]
+    tiles_svg = []
+    for idx, (label, val, col) in enumerate(metrics):
+        col_i = idx % 3
+        row_i = idx // 3
+        tx = 28 + col_i * 138
+        ty = 56 + row_i * 58
+        tiles_svg.append(
+            f'  <rect x="{tx}" y="{ty}" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>\n'
+            f'  <text x="{tx + 12}" y="{ty + 18}" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="9.5" font-weight="700">{esc(label)}</text>\n'
+            f'  <text x="{tx + 12}" y="{ty + 38}" fill="{col}" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="18" font-weight="800">{esc(val)}</text>'
+        )
+
+    # 16-week sparkline bars
+    max_w = max(weekly) if weekly and max(weekly) > 0 else 1
+    bars_svg = []
+    bars_data = weekly if weekly else [0] * 16
+    for i, cnt in enumerate(bars_data[-16:]):
+        bx = 28 + i * 25
+        bh = max(4, round((cnt / max_w) * 34))
+        by = 224 - bh
+        if cnt == 0:
+            fill = "#1e293b"
+        elif cnt < max_w * 0.35:
+            fill = "#0369a1"
+        elif cnt < max_w * 0.7:
+            fill = "#0ea5e9"
+        else:
+            fill = "#38bdf8"
+        bars_svg.append(
+            f'  <rect x="{bx}" y="{by}" width="18" height="{bh}" rx="3" fill="{fill}"/>'
+        )
+
+    # Right panel: Top Languages stacked bar + legend
+    bar_x = 472
+    bar_w = 378
+    cur_x = float(bar_x)
+    lang_segs = []
+    lang_rows = []
+    for i, (lname, lcol, pct) in enumerate(langs):
+        seg_w = max(4.0, (pct / 100.0) * bar_w)
+        if i == len(langs) - 1:
+            seg_w = max(0.0, (bar_x + bar_w) - cur_x)
+        lang_segs.append(
+            f'  <rect x="{cur_x:.1f}" y="68" width="{seg_w:.1f}" height="12" fill="{lcol}"/>'
+        )
+        cur_x += seg_w
+
+        ry = 104 + i * 23
+        fill_w = max(4, round((pct / 100.0) * 185))
+        lang_rows.append(
+            f'  <circle cx="480" cy="{ry - 4}" r="5" fill="{lcol}"/>\n'
+            f'  <text x="494" y="{ry}" fill="#e2e8f0" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12.5" font-weight="600">{esc(lname)}</text>\n'
+            f'  <rect x="602" y="{ry - 9}" width="185" height="8" rx="4" fill="#131c2e"/>\n'
+            f'  <rect x="602" y="{ry - 9}" width="{fill_w}" height="8" rx="4" fill="{lcol}"/>\n'
+            f'  <text x="848" y="{ry}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11.5">{pct:.1f}%</text>'
+        )
+
+    return f"""<svg width="880" height="250" viewBox="0 0 880 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="langBarClip">
+      <rect x="472" y="68" width="378" height="12" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="248" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
+  <line x1="448" y1="20" x2="448" y2="230" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Left Title -->
+  <text x="28" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Статистика GitHub</text>
+  <text x="424" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">LIVE GRAPHQL</text>
+
+{chr(10).join(tiles_svg)}
+
+  <text x="28" y="182" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">АКТИВНОСТЬ ЗА ПОСЛЕДНИЕ 16 НЕДЕЛЬ</text>
+{chr(10).join(bars_svg)}
+
+  <!-- Right Title -->
+  <text x="472" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
+  <text x="848" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">PUBLIC REPOS</text>
+
+  <rect x="472" y="68" width="378" height="12" rx="6" fill="#131c2e"/>
+  <g clip-path="url(#langBarClip)">
+{chr(10).join(lang_segs)}
+  </g>
+
+{chr(10).join(lang_rows)}
+</svg>
+"""
+
+
+def build_projects_svg(repos: list[dict[str, Any]]) -> str:
+    featured = [r for r in repos if r["name"].lower() != USERNAME.lower()][:4]
+    cards = []
+    for idx, r in enumerate(featured):
+        col = idx % 2
+        row = idx // 2
+        cx = 24 + col * 422
+        cy = 54 + row * 94
+        name = r["name"]
+        desc = (r.get("description") or "").strip() or REPO_FALLBACK_DESC.get(
+            name, "Публичный проект на GitHub"
+        )
+        if desc.startswith("RU: "):
+            desc = desc[4:].split("EN:")[0].strip()
+        desc = truncate(desc, 56)
+        lang_obj = r.get("primaryLanguage") or {}
+        lname = lang_obj.get("name") or "Code"
+        lcol = lang_obj.get("color") or LANG_COLORS_FALLBACK.get(lname, "#38bdf8")
+        stars = r.get("stargazerCount", 0)
+        pushed = format_date_short(r.get("pushedAt") or r.get("updatedAt"))
+
+        cards.append(
+            f'  <rect x="{cx}" y="{cy}" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>\n'
+            f'  <text x="{cx + 16}" y="{cy + 26}" fill="#38bdf8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="14.5" font-weight="700">{esc(name)}</text>\n'
+            f'  <text x="{cx + 394}" y="{cy + 25}" text-anchor="end" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="10.5">upd {esc(pushed)}</text>\n'
+            f'  <text x="{cx + 16}" y="{cy + 47}" fill="#94a3b8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12">{esc(desc)}</text>\n'
+            f'  <circle cx="{cx + 21}" cy="{cy + 65}" r="4.5" fill="{lcol}"/>\n'
+            f'  <text x="{cx + 32}" y="{cy + 69}" fill="#cbd5e1" font-family="\'Cascadia Mono\',monospace" font-size="11">{esc(lname)}</text>\n'
+            f'  <text x="{cx + 394}" y="{cy + 69}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11">★ {stars}</text>'
+        )
+
+    return f"""<svg width="880" height="248" viewBox="0 0 880 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="878" height="246" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
+  <text x="24" y="34" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Актуальные проекты</text>
+  <text x="854" y="34" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">AUTO-SORTED BY LAST PUSH</text>
+{chr(10).join(cards)}
+</svg>
+"""
+
+
+def build_activity_markdown(events: list[dict[str, Any]], repos: list[dict[str, Any]], now_msk: datetime) -> str:
+    rows: list[str] = []
+    for ev in events:
+        etype = ev.get("type", "")
+        repo_name = ev.get("repo", {}).get("name", "")
+        short_repo = repo_name.split("/", 1)[-1]
+        when = format_date_short(ev.get("created_at"))
+        payload = ev.get("payload", {})
+        if etype == "PushEvent":
+            commits = payload.get("commits") or []
+            msg = truncate(commits[-1]["message"].splitlines()[0], 62) if commits else "Обновление кода"
+            rows.append(f"| `{when}` | Push в **[{short_repo}](https://github.com/{repo_name})** | {esc(msg)} |")
+        elif etype == "CreateEvent":
+            ref_type = payload.get("ref_type", "repository")
+            rows.append(f"| `{when}` | Создан `{ref_type}` **[{short_repo}](https://github.com/{repo_name})** | Инициализация / новая ветка |")
+        elif etype == "ReleaseEvent":
+            tag = payload.get("release", {}).get("tag_name", "")
+            rows.append(f"| `{when}` | Релиз **[{short_repo}](https://github.com/{repo_name})** | `{tag}` |")
+        if len(rows) >= 5:
+            break
+
+    if not rows:
+        for r in [x for x in repos if x["name"].lower() != USERNAME.lower()][:4]:
+            when = format_date_short(r.get("pushedAt") or r.get("updatedAt"))
+            desc = truncate((r.get("description") or "") or REPO_FALLBACK_DESC.get(r["name"], "Обновление репозитория"), 60)
+            rows.append(f"| `{when}` | **[{r['name']}]({r['url']})** | {desc} |")
+
+    table = "\n".join([
+        "| Дата (MSK) | Событие | Детали |",
+        "|---|---|---|",
+        *rows,
+    ])
+    ts = now_msk.strftime("%d.%m.%Y %H:%M MSK")
+    return f"{table}\n\n<sub>Последнее автообновление данных: **{ts}** (GitHub Actions)</sub>"
+
+
+def update_readme_section(readme_text: str, activity_block: str) -> str:
+    pattern = re.compile(
+        r"(<!-- AUTO_ACTIVITY:START -->)(.*?)(<!-- AUTO_ACTIVITY:END -->)",
+        re.DOTALL,
+    )
+    replacement = f"\\1\n{activity_block}\n\\3"
+    if pattern.search(readme_text):
+        return pattern.sub(replacement, readme_text)
+    return readme_text
+
+
+def main() -> None:
+    token = get_token()
+    data = fetch_profile_data(USERNAME, token)
+    user = data["user"]
+    events = data["events"]
+    repos = user["repositories"]["nodes"]
+    cc = user["contributionsCollection"]
+    cal = cc["contributionCalendar"]
+    weeks = cal.get("weeks", [])
+
+    cur_streak, longest_streak, weekly = compute_streaks(weeks)
+    langs = aggregate_languages(repos)
+    top_lang = langs[0][0] if langs else "Python"
+
+    total_stars = sum(int(r.get("stargazerCount", 0)) for r in repos)
+    stats = {
+        "public_repos": user["repositories"]["totalCount"],
+        "total_contributions": cal.get("totalContributions", 0),
+        "commits": cc.get("totalCommitContributions", 0),
+        "current_streak": cur_streak,
+        "longest_streak": longest_streak,
+        "stars": total_stars,
+        "top_lang": top_lang,
+    }
+
+    now_msk = datetime.now(MSK_TZ)
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    (ASSETS_DIR / "hero.svg").write_text(build_hero_svg(stats, now_msk), encoding="utf-8", newline="\n")
+    (ASSETS_DIR / "stats.svg").write_text(build_stats_svg(stats, langs, weekly), encoding="utf-8", newline="\n")
+    (ASSETS_DIR / "projects.svg").write_text(build_projects_svg(repos), encoding="utf-8", newline="\n")
+
+    if README_PATH.exists():
+        activity_md = build_activity_markdown(events, repos, now_msk)
+        updated = update_readme_section(README_PATH.read_text(encoding="utf-8"), activity_md)
+        README_PATH.write_text(updated, encoding="utf-8", newline="\n")
+
+    print(
+        f"Profile assets updated: repos={stats['public_repos']}, "
+        f"contribs={stats['total_contributions']}, top_lang={top_lang}"
+    )
+
+
+if __name__ == "__main__":
+    main()
