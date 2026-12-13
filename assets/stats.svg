@@ -65,12 +65,12 @@
   <g class="s-tile" style="animation-delay:0.00s">
     <rect x="28" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="40" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
-    <text x="40" y="99" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">37</text>
+    <text x="40" y="99" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">39</text>
   </g>
   <g class="s-tile" style="animation-delay:0.05s">
     <rect x="166" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="178" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">КОММИТЫ (ГОД)</text>
-    <text x="178" y="99" fill="#16a34a" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">25</text>
+    <text x="178" y="99" fill="#16a34a" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">27</text>
   </g>
   <g class="s-tile" style="animation-delay:0.10s">
     <rect x="304" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
@@ -80,7 +80,7 @@
   <g class="s-tile" style="animation-delay:0.15s">
     <rect x="28" y="120" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="40" y="140" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕКОРД СТРИКА</text>
-    <text x="40" y="163" fill="#9333ea" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
+    <text x="40" y="163" fill="#9333ea" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">2 дн.</text>
   </g>
   <g class="s-tile" style="animation-delay:0.20s">
     <rect x="166" y="120" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
@@ -90,7 +90,7 @@
   <g class="s-tile" style="animation-delay:0.25s">
     <rect x="304" y="120" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="316" y="140" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">АКТИВНЫХ ДНЕЙ</text>
-    <text x="316" y="163" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">7</text>
+    <text x="316" y="163" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">8</text>
   </g>
 
   <text x="472" y="36" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
