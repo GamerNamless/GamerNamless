@@ -12,6 +12,10 @@ on:
       - "scripts/update_profile.py"
       - ".github/workflows/update-profile.yml"
 
+concurrency:
+  group: update-profile-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -27,7 +31,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate live SVG cards and update activity table
+      - name: Generate live SVG cards and update profile sections
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.repository_owner }}
@@ -43,4 +47,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: auto-update profile stats and activity"
+          git pull --rebase origin main
           git push

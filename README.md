@@ -50,21 +50,21 @@
 
 <img src="assets/heatmap.svg" alt="Contribution Activity Calendar" width="100%" />
 
-<br /><br />
-
-<img src="assets/projects.svg" alt="Featured Projects" width="100%" />
-
 </div>
 
-<details>
-<summary><b>Быстрые ссылки на проекты</b></summary>
+---
 
-- **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** — HiDPI-редактор 24-bit TrueColor пиксельной графики для консоли (Windows / Linux / macOS)
-- **[StreamHub](https://github.com/GamerNamless/StreamHub)** — панель донатов и OBS-оверлей на Electron с аналитикой в реальном времени
-- **[TTL-custom](https://github.com/GamerNamless/TTL-custom)** — утилита настройки сетевых параметров и TTL
-- **[Minecraft-Picture-Generator](https://github.com/GamerNamless/Minecraft-Picture-Generator)** — веб-генератор пиксель-арта и картин для Minecraft
+### Актуальные проекты
 
-</details>
+<!-- AUTO_PROJECTS:START -->
+<div align="center">
+
+<a href="https://github.com/GamerNamless/ansi-studio"><img src="assets/proj_0.svg" alt="ansi-studio" width="49%" /></a> <a href="https://github.com/GamerNamless/TTL-custom"><img src="assets/proj_1.svg" alt="TTL-custom" width="49%" /></a>
+
+<a href="https://github.com/GamerNamless/StreamHub"><img src="assets/proj_2.svg" alt="StreamHub" width="49%" /></a> <a href="https://github.com/GamerNamless/Minecraft-Picture-Generator"><img src="assets/proj_3.svg" alt="Minecraft-Picture-Generator" width="49%" /></a>
+
+</div>
+<!-- AUTO_PROJECTS:END -->
 
 ---
 
@@ -73,12 +73,12 @@
 <!-- AUTO_ACTIVITY:START -->
 | Дата (MSK) | Событие | Детали |
 |---|---|---|
-| `13.12.2026` | **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** | HiDPI-редактор TrueColor ANSI-графики для консоли |
-| `20.10.2026` | **[TTL-custom](https://github.com/GamerNamless/TTL-custom)** | Утилита настройки сетевых параметров и TTL |
-| `04.10.2026` | **[StreamHub](https://github.com/GamerNamless/StreamHub)** | Автономная панель донатов и OBS-оверлей на Electron: перехв… |
-| `20.09.2026` | **[Minecraft-Picture-Generator](https://github.com/GamerNamless/Minecraft-Picture-Generator)** | Веб-генератор пиксель-арта и картин для Minecraft |
+| `13.12.2026` | **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** | Кроссплатформенный HiDPI-редактор 24-bit TrueColor графики… |
+| `20.10.2026` | **[TTL-custom](https://github.com/GamerNamless/TTL-custom)** | Утилита для мгновенной смены TTL в Windows без перезагрузки… |
+| `04.10.2026` | **[StreamHub](https://github.com/GamerNamless/StreamHub)** | Автономная панель донатов и OBS-оверлей на Electron в реаль… |
+| `20.09.2026` | **[Minecraft-Picture-Generator](https://github.com/GamerNamless/Minecraft-Picture-Generator)** | Нарезка картинок на 8×8 фрагменты скинов Minecraft для боль… |
 
-<sub>Последнее автообновление данных: **13.12.2026 18:52 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **13.12.2026 19:01 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---

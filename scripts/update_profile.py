@@ -21,11 +21,11 @@ README_PATH = ROOT_DIR / "README.md"
 USERNAME = os.environ.get("GITHUB_ACTOR") or "GamerNamless"
 MSK_TZ = timezone(timedelta(hours=3))
 
-REPO_FALLBACK_DESC = {
-    "ansi-studio": "HiDPI-редактор TrueColor ANSI-графики для консоли",
-    "TTL-custom": "Утилита настройки сетевых параметров и TTL",
-    "Minecraft-Picture-Generator": "Веб-генератор пиксель-арта и картин для Minecraft",
-    "StreamHub": "Панель донатов и OBS-оверлей на Electron в реальном времени",
+REPO_DISPLAY_DESC = {
+    "ansi-studio": "Кроссплатформенный HiDPI-редактор 24-bit TrueColor графики для консоли",
+    "TTL-custom": "Утилита для мгновенной смены TTL в Windows без перезагрузки системы",
+    "Minecraft-Picture-Generator": "Нарезка картинок на 8×8 фрагменты скинов Minecraft для больших картин",
+    "StreamHub": "Автономная панель донатов и OBS-оверлей на Electron в реальном времени",
 }
 
 DARK_LANG_OVERRIDES = {
@@ -68,6 +68,45 @@ MONTH_NAMES_RU = [
     "", "Янв", "Фев", "Мар", "Апр", "Май", "Июн",
     "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек",
 ]
+
+THEME_CSS = """
+    :root {
+      --card-bg: #0d1117;
+      --tile-bg: #111927;
+      --pill-bg: #131c2e;
+      --track-bg: #131c2e;
+      --border: #243045;
+      --border-soft: #26354d;
+      --divider: #1e293b;
+      --grid-line: #1e293b;
+      --text-hi: #f8fafc;
+      --text-mid: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --hm-empty: #161b22;
+      --hm-empty-stroke: #21262d;
+      --accent-blue: #38bdf8;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --card-bg: #ffffff;
+        --tile-bg: #f6f8fa;
+        --pill-bg: #f1f5f9;
+        --track-bg: #e2e8f0;
+        --border: #d0d7de;
+        --border-soft: #d8dee4;
+        --divider: #e2e8f0;
+        --grid-line: #e2e8f0;
+        --text-hi: #0f172a;
+        --text-mid: #334155;
+        --text-muted: #475569;
+        --text-dim: #64748b;
+        --hm-empty: #ebedf0;
+        --hm-empty-stroke: #d0d7de;
+        --accent-blue: #0284c7;
+      }
+    }
+"""
 
 
 def get_token() -> str | None:
@@ -265,6 +304,7 @@ def compute_streaks(weeks: list[dict[str, Any]]) -> tuple[int, int, int]:
 
 
 def aggregate_languages(repos: list[dict[str, Any]]) -> list[tuple[str, str, float]]:
+    """Aggregate language bytes across public repos, folding tiny (<1%) languages into Other."""
     totals: dict[str, int] = {}
     colors: dict[str, str] = {}
     for r in repos:
@@ -285,16 +325,22 @@ def aggregate_languages(repos: list[dict[str, Any]]) -> list[tuple[str, str, flo
 
     grand = sum(totals.values()) or 1
     ranked = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
-    top = ranked[:5]
-    other = sum(v for _, v in ranked[5:])
-    out = [(name, colors[name], (sz / grand) * 100.0) for name, sz in top]
-    if other > 0:
-        out.append(("Other", "#64748b", (other / grand) * 100.0))
-    return out
+
+    major: list[tuple[str, str, float]] = []
+    other_bytes = 0
+    for name, sz in ranked:
+        pct = (sz / grand) * 100.0
+        if pct >= 1.0 and len(major) < 5:
+            major.append((name, colors[name], pct))
+        else:
+            other_bytes += sz
+
+    if other_bytes > 0:
+        major.append(("Other", "#64748b", (other_bytes / grand) * 100.0))
+    return major
 
 
 def detect_recent_technologies(repos: list[dict[str, Any]]) -> list[str]:
-    """Extract technologies actually used across the most recently pushed public repositories."""
     found: list[str] = []
 
     def add(tech: str) -> None:
@@ -303,8 +349,7 @@ def detect_recent_technologies(repos: list[dict[str, Any]]) -> list[str]:
 
     recent_repos = [r for r in repos if r["name"].lower() != USERNAME.lower()][:5]
     for r in recent_repos:
-        edges = r.get("languages", {}).get("edges", [])
-        for e in edges:
+        for e in r.get("languages", {}).get("edges", []):
             add(e["node"]["name"])
         if r.get("primaryLanguage"):
             add(r["primaryLanguage"]["name"])
@@ -337,6 +382,30 @@ def truncate(text: str, max_len: int) -> str:
     return text[: max_len - 1].rstrip() + "…"
 
 
+def wrap_two_lines(text: str, line_len: int = 44) -> tuple[str, str]:
+    words = " ".join((text or "").split()).split(" ")
+    if not words or words == [""]:
+        return ("Публичный проект на GitHub", "")
+    line1: list[str] = []
+    line2: list[str] = []
+    cur = 0
+    in_second = False
+    for w in words:
+        if not in_second:
+            need = len(w) + (1 if line1 else 0)
+            if cur + need <= line_len or not line1:
+                line1.append(w)
+                cur += need
+            else:
+                in_second = True
+                line2.append(w)
+        else:
+            line2.append(w)
+    l1 = " ".join(line1)
+    l2 = truncate(" ".join(line2), line_len) if line2 else ""
+    return l1, l2
+
+
 def format_date_short(iso_str: str | None) -> str:
     if not iso_str:
         return "—"
@@ -345,6 +414,16 @@ def format_date_short(iso_str: str | None) -> str:
         return dt.strftime("%d.%m.%Y")
     except Exception:
         return iso_str[:10]
+
+
+def resolve_repo_desc(repo: dict[str, Any]) -> str:
+    name = repo["name"]
+    if name in REPO_DISPLAY_DESC:
+        return REPO_DISPLAY_DESC[name]
+    raw = (repo.get("description") or "").strip()
+    if raw.startswith("RU: "):
+        raw = raw[4:].split("EN:")[0].strip()
+    return raw or "Публичный проект на GitHub"
 
 
 def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
@@ -356,85 +435,68 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
 
     return f"""<svg width="880" height="214" viewBox="0 0 880 214" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    @keyframes fadeSlide {{
-      from {{ opacity: 0; transform: translateY(6px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
-    }}
+{THEME_CSS}
     @keyframes shimmer {{
-      0%, 100% {{ opacity: 0.85; }}
+      0%, 100% {{ opacity: 0.82; }}
       50% {{ opacity: 1; }}
     }}
     @keyframes pulseDot {{
       0%, 100% {{ opacity: 1; transform: scale(1); }}
       50% {{ opacity: 0.35; transform: scale(0.85); }}
     }}
-    .h-title {{ animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .h-sub {{ animation: fadeSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }}
-    .h-cmd {{ animation: fadeSlide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }}
-    .h-pills {{ animation: fadeSlide 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }}
-    .h-bar {{ animation: shimmer 4s ease-in-out infinite; }}
+    .h-title {{ opacity: 1; }}
+    .h-sub {{ opacity: 1; }}
+    .h-cmd {{ opacity: 1; }}
+    .h-pills {{ opacity: 1; }}
+    .h-bar {{ animation: shimmer 3.6s ease-in-out infinite; }}
     .h-dot {{ transform-origin: 684px 30px; animation: pulseDot 2.2s ease-in-out infinite; }}
   </style>
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="214" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b101b"/>
-      <stop offset="55%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
     <linearGradient id="accentLine" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#22c55e"/>
       <stop offset="50%" stop-color="#0ea5e9"/>
       <stop offset="100%" stop-color="#6366f1"/>
     </linearGradient>
-    <linearGradient id="titleGrad" x1="34" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="65%" stop-color="#bae6fd"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.5"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--grid-line)" stroke-width="0.7" opacity="0.5"/>
     </pattern>
   </defs>
 
-  <rect x="1" y="1" width="878" height="212" rx="16" fill="url(#bgGrad)" stroke="#26334a" stroke-width="1.5"/>
+  <rect x="1" y="1" width="878" height="212" rx="16" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
   <rect x="2" y="2" width="876" height="210" rx="15" fill="url(#grid)"/>
   <rect class="h-bar" x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
 
   <circle cx="760" cy="80" r="110" fill="#0ea5e9" opacity="0.06"/>
   <circle cx="140" cy="70" r="95" fill="#22c55e" opacity="0.05"/>
 
-  <!-- Terminal header -->
   <circle cx="34" cy="30" r="5" fill="#ef4444"/>
   <circle cx="52" cy="30" r="5" fill="#f59e0b"/>
   <circle cx="70" cy="30" r="5" fill="#22c55e"/>
-  <text x="88" y="34" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12">~/github/{esc(USERNAME)} — bash</text>
+  <text x="88" y="34" fill="var(--text-dim)" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12">~/github/{esc(USERNAME)} — bash</text>
 
-  <!-- Live status badge -->
-  <rect x="668" y="18" width="180" height="24" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
+  <rect x="668" y="18" width="180" height="24" rx="12" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
   <circle class="h-dot" cx="684" cy="30" r="4" fill="#22c55e"/>
-  <text x="696" y="34" fill="#94a3b8" font-family="'Cascadia Mono','Consolas',monospace" font-size="11">AUTO-SYNC · ACTIVE</text>
+  <text x="696" y="34" fill="var(--text-muted)" font-family="'Cascadia Mono','Consolas',monospace" font-size="11">AUTO-SYNC · ACTIVE</text>
 
-  <!-- Title & Bio -->
-  <text class="h-title" x="34" y="88" fill="url(#titleGrad)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.4">{esc(USERNAME)}</text>
-  <text class="h-sub" x="36" y="116" fill="#cbd5e1" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Linux · Open Source · Pet-Projects · Automation</text>
-  <text class="h-cmd" x="36" y="140" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">$ echo "making useful things for fun and sharing them openly"</text>
+  <text class="h-title" x="34" y="88" fill="var(--text-hi)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.4">{esc(USERNAME)}</text>
+  <text class="h-sub" x="36" y="116" fill="var(--text-mid)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Linux · Open Source · Pet-Projects · Automation</text>
+  <text class="h-cmd" x="36" y="140" fill="var(--text-dim)" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">$ echo "making useful things for fun and sharing them openly"</text>
 
-  <!-- Full-width balanced metric pills -->
   <g class="h-pills" font-family="'Cascadia Mono','Consolas',monospace" font-size="11.5">
-    <rect x="34" y="162" width="144" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="48" y="181" fill="#94a3b8">REPOS:</text>
-    <text x="102" y="181" fill="#38bdf8" font-weight="700">{repos_cnt}</text>
+    <rect x="34" y="162" width="144" height="30" rx="8" fill="var(--pill-bg)" stroke="var(--border-soft)"/>
+    <text x="48" y="181" fill="var(--text-muted)">REPOS:</text>
+    <text x="102" y="181" fill="var(--accent-blue)" font-weight="700">{repos_cnt}</text>
 
-    <rect x="190" y="162" width="182" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="204" y="181" fill="#94a3b8">CONTRIBS:</text>
-    <text x="280" y="181" fill="#22c55e" font-weight="700">{contribs}</text>
+    <rect x="190" y="162" width="182" height="30" rx="8" fill="var(--pill-bg)" stroke="var(--border-soft)"/>
+    <text x="204" y="181" fill="var(--text-muted)">CONTRIBS:</text>
+    <text x="280" y="181" fill="#16a34a" font-weight="700">{contribs}</text>
 
-    <rect x="384" y="162" width="238" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="398" y="181" fill="#94a3b8">TOP:</text>
-    <text x="436" y="181" fill="#f59e0b" font-weight="700">{top_lang} ({top_pct})</text>
+    <rect x="384" y="162" width="238" height="30" rx="8" fill="var(--pill-bg)" stroke="var(--border-soft)"/>
+    <text x="398" y="181" fill="var(--text-muted)">TOP:</text>
+    <text x="436" y="181" fill="#d97706" font-weight="700">{top_lang} ({top_pct})</text>
 
-    <rect x="634" y="162" width="214" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="648" y="181" fill="#64748b" font-size="11">UPD: {esc(updated_lbl)}</text>
+    <rect x="634" y="162" width="214" height="30" rx="8" fill="var(--pill-bg)" stroke="var(--border-soft)"/>
+    <text x="648" y="181" fill="var(--text-dim)" font-size="11">UPD: {esc(updated_lbl)}</text>
   </g>
 </svg>
 """
@@ -442,12 +504,12 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
 
 def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) -> str:
     metrics = [
-        ("ВСЕГО ВКЛАДОВ", str(stats["total_contributions"]), "#38bdf8"),
-        ("КОММИТЫ (ГОД)", str(stats["commits"]), "#22c55e"),
-        ("ТЕКУЩИЙ СТРИК", f"{stats['current_streak']} дн.", "#f59e0b"),
-        ("РЕКОРД СТРИКА", f"{stats['longest_streak']} дн.", "#a855f7"),
-        ("РЕПОЗИТОРИИ", str(stats["public_repos"]), "#60a5fa"),
-        ("АКТИВНЫХ ДНЕЙ", str(stats["active_days"]), "#39d353"),
+        ("ВСЕГО ВКЛАДОВ", str(stats["total_contributions"]), "var(--accent-blue)"),
+        ("КОММИТЫ (ГОД)", str(stats["commits"]), "#16a34a"),
+        ("ТЕКУЩИЙ СТРИК", f"{stats['current_streak']} дн.", "#d97706"),
+        ("РЕКОРД СТРИКА", f"{stats['longest_streak']} дн.", "#9333ea"),
+        ("РЕПОЗИТОРИИ", str(stats["public_repos"]), "#2563eb"),
+        ("АКТИВНЫХ ДНЕЙ", str(stats["active_days"]), "#22c55e"),
     ]
     tiles_svg = []
     for idx, (label, val, col) in enumerate(metrics):
@@ -458,8 +520,8 @@ def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) 
         delay = 0.05 * idx
         tiles_svg.append(
             f'  <g class="s-tile" style="animation-delay:{delay:.2f}s">\n'
-            f'    <rect x="{tx}" y="{ty}" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>\n'
-            f'    <text x="{tx + 12}" y="{ty + 20}" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="9.5" font-weight="700">{esc(label)}</text>\n'
+            f'    <rect x="{tx}" y="{ty}" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>\n'
+            f'    <text x="{tx + 12}" y="{ty + 20}" fill="var(--text-dim)" font-family="\'Cascadia Mono\',monospace" font-size="9.5" font-weight="700">{esc(label)}</text>\n'
             f'    <text x="{tx + 12}" y="{ty + 43}" fill="{col}" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="18" font-weight="800">{esc(val)}</text>\n'
             f'  </g>'
         )
@@ -474,53 +536,54 @@ def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) 
         if i == len(langs) - 1:
             seg_w = max(0.0, (bar_x + bar_w) - cur_x)
         lang_segs.append(
-            f'  <rect x="{cur_x:.1f}" y="58" width="{seg_w:.1f}" height="12" fill="{lcol}"/>'
+            f'  <rect x="{cur_x:.1f}" y="60" width="{seg_w:.1f}" height="12" fill="{lcol}"/>'
         )
         cur_x += seg_w
 
-        ry = 94 + i * 20
-        fill_w = max(4, round((pct / 100.0) * 185))
+        ry = 100 + i * 24
+        fill_w = max(6, round((pct / 100.0) * 185))
         ldelay = 0.07 * i
         lang_rows.append(
-            f'  <circle cx="480" cy="{ry - 4}" r="4.5" fill="{lcol}"/>\n'
-            f'  <text x="494" y="{ry}" fill="#e2e8f0" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12" font-weight="600">{esc(lname)}</text>\n'
-            f'  <rect x="602" y="{ry - 8}" width="185" height="7" rx="3.5" fill="#131c2e"/>\n'
-            f'  <rect class="l-bar" style="animation-delay:{ldelay:.2f}s" x="602" y="{ry - 8}" width="{fill_w}" height="7" rx="3.5" fill="{lcol}"/>\n'
-            f'  <text x="848" y="{ry}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11">{pct:.1f}%</text>'
+            f'  <circle cx="480" cy="{ry - 4}" r="5" fill="{lcol}"/>\n'
+            f'  <text x="495" y="{ry}" fill="var(--text-mid)" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12.5" font-weight="600">{esc(lname)}</text>\n'
+            f'  <rect x="602" y="{ry - 9}" width="185" height="8" rx="4" fill="var(--track-bg)"/>\n'
+            f'  <rect class="l-bar" style="animation-delay:{ldelay:.2f}s" x="602" y="{ry - 9}" width="{fill_w}" height="8" rx="4" fill="{lcol}"/>\n'
+            f'  <text x="848" y="{ry}" text-anchor="end" fill="var(--text-muted)" font-family="\'Cascadia Mono\',monospace" font-size="11.5">{pct:.1f}%</text>'
         )
 
     return f"""<svg width="880" height="208" viewBox="0 0 880 208" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    @keyframes tileIn {{
-      from {{ opacity: 0; transform: translateY(5px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
+{THEME_CSS}
+    @keyframes softBreathe {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.82; }}
     }}
-    @keyframes growX {{
-      from {{ transform: scaleX(0); opacity: 0.4; }}
-      to {{ transform: scaleX(1); opacity: 1; }}
+    @keyframes barShimmer {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.78; }}
     }}
-    .s-tile {{ animation: tileIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .l-bar {{ transform-box: fill-box; transform-origin: left center; animation: growX 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .l-stack {{ transform-box: fill-box; transform-origin: left center; animation: growX 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .s-tile {{ animation: softBreathe 4.5s ease-in-out infinite; }}
+    .l-bar {{ animation: barShimmer 3.8s ease-in-out infinite; }}
+    .l-stack {{ animation: barShimmer 4.2s ease-in-out infinite; }}
   </style>
   <defs>
     <clipPath id="langBarClip">
-      <rect x="472" y="58" width="378" height="12" rx="6"/>
+      <rect x="472" y="60" width="378" height="12" rx="6"/>
     </clipPath>
   </defs>
 
-  <rect x="1" y="1" width="878" height="206" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
-  <line x1="448" y1="20" x2="448" y2="188" stroke="#1e293b" stroke-width="1.2"/>
+  <rect x="1" y="1" width="878" height="206" rx="14" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.4"/>
+  <line x1="448" y1="20" x2="448" y2="188" stroke="var(--divider)" stroke-width="1.2"/>
 
-  <text x="28" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Статистика GitHub</text>
-  <text x="424" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">LIVE GRAPHQL</text>
+  <text x="28" y="36" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Статистика GitHub</text>
+  <text x="424" y="36" text-anchor="end" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="11">LIVE GRAPHQL</text>
 
 {chr(10).join(tiles_svg)}
 
-  <text x="472" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
-  <text x="848" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">PUBLIC REPOS</text>
+  <text x="472" y="36" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
+  <text x="848" y="36" text-anchor="end" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="11">PUBLIC REPOS</text>
 
-  <rect x="472" y="58" width="378" height="12" rx="6" fill="#131c2e"/>
+  <rect x="472" y="60" width="378" height="12" rx="6" fill="var(--track-bg)"/>
   <g class="l-stack" clip-path="url(#langBarClip)">
 {chr(10).join(lang_segs)}
   </g>
@@ -531,7 +594,6 @@ def build_stats_svg(stats: dict[str, Any], langs: list[tuple[str, str, float]]) 
 
 
 def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_days: int) -> str:
-    """Render an authentic GitHub-style green squares contribution calendar for the last year."""
     weeks_52 = weeks[-52:] if weeks else []
     flat_counts = [
         int(d["contributionCount"])
@@ -540,11 +602,11 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
     ]
     max_c = max(flat_counts) if flat_counts else 0
 
-    def cell_color(cnt: int) -> str:
+    def cell_color(cnt: int) -> str | None:
         if cnt <= 0:
-            return "#161b22"
+            return None
         if max_c <= 3:
-            return ["#161b22", "#0e4429", "#26a641", "#39d353"][min(cnt, 3)]
+            return ["#0e4429", "#26a641", "#39d353"][min(cnt, 3) - 1]
         ratio = cnt / max_c
         if ratio <= 0.25:
             return "#0e4429"
@@ -556,7 +618,7 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
 
     start_x = 56
     start_y = 66
-    step = 15  # 12px square + 3px gap -> 52 * 15 = 780px -> ends at 836px cleanly inside 880px!
+    step = 15
     sq = 12
 
     cells_svg: list[str] = []
@@ -573,7 +635,7 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
                     last_month = m
                     mx = start_x + wi * step
                     month_labels_svg.append(
-                        f'  <text x="{mx}" y="55" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="10.5">{MONTH_NAMES_RU[m]}</text>'
+                        f'  <text x="{mx}" y="55" fill="var(--text-dim)" font-family="\'Cascadia Mono\',monospace" font-size="10.5">{MONTH_NAMES_RU[m]}</text>'
                     )
             except Exception:
                 pass
@@ -584,51 +646,48 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
             x = start_x + wi * step
             y = start_y + wd * step
             col = cell_color(cnt)
-            stroke = "#21262d" if cnt == 0 else col
-            if cnt > 0:
+            if col is not None:
                 pdelay = (wi % 7) * 0.32 + wd * 0.14
                 cells_svg.append(
-                    f'  <rect class="hm-active" style="animation-delay:{pdelay:.2f}s" x="{x}" y="{y}" width="{sq}" height="{sq}" rx="2.5" fill="{col}" stroke="{stroke}" stroke-width="0.6">'
+                    f'  <rect class="hm-active" style="animation-delay:{pdelay:.2f}s" x="{x}" y="{y}" width="{sq}" height="{sq}" rx="2.5" fill="{col}" stroke="{col}" stroke-width="0.6">'
                     f'<title>{esc(d["date"])}: {cnt} вклад(ов)</title></rect>'
                 )
             else:
                 cells_svg.append(
-                    f'  <rect x="{x}" y="{y}" width="{sq}" height="{sq}" rx="2.5" fill="{col}" stroke="{stroke}" stroke-width="0.6"/>'
+                    f'  <rect x="{x}" y="{y}" width="{sq}" height="{sq}" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>'
                 )
 
-    day_labels = [
-        (1, "Пн"),
-        (3, "Ср"),
-        (5, "Пт"),
-    ]
     day_labels_svg = "\n".join(
-        f'  <text x="26" y="{start_y + wd * step + 10}" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="10.5">{lbl}</text>'
-        for wd, lbl in day_labels
+        f'  <text x="26" y="{start_y + wd * step + 10}" fill="var(--text-dim)" font-family="\'Cascadia Mono\',monospace" font-size="10.5">{lbl}</text>'
+        for wd, lbl in ((1, "Пн"), (3, "Ср"), (5, "Пт"))
     )
 
-    legend_colors = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    legend_items = [
+        ("var(--hm-empty)", "var(--hm-empty-stroke)"),
+        ("#0e4429", "#0e4429"),
+        ("#006d32", "#006d32"),
+        ("#26a641", "#26a641"),
+        ("#39d353", "#39d353"),
+    ]
     legend_svg = "\n".join(
-        f'  <rect x="{726 + i * 16}" y="182" width="12" height="12" rx="2.5" fill="{c}" stroke="#21262d" stroke-width="0.6"/>'
-        for i, c in enumerate(legend_colors)
+        f'  <rect x="{726 + i * 16}" y="182" width="12" height="12" rx="2.5" fill="{f}" stroke="{s}" stroke-width="0.6"/>'
+        for i, (f, s) in enumerate(legend_items)
     )
 
     return f"""<svg width="880" height="208" viewBox="0 0 880 208" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    @keyframes hmGridIn {{
-      from {{ opacity: 0; }}
-      to {{ opacity: 1; }}
-    }}
+{THEME_CSS}
     @keyframes hmGlow {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.62; }}
+      50% {{ opacity: 0.65; }}
     }}
-    .hm-grid {{ animation: hmGridIn 0.65s ease-out both; }}
+    .hm-grid {{ opacity: 1; }}
     .hm-active {{ animation: hmGlow 3.2s ease-in-out infinite; }}
   </style>
-  <rect x="1" y="1" width="878" height="206" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
+  <rect x="1" y="1" width="878" height="206" rx="14" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.4"/>
 
-  <text x="26" y="34" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Календарь активности</text>
-  <text x="852" y="34" text-anchor="end" fill="#39d353" font-family="'Cascadia Mono',monospace" font-size="11.5" font-weight="700">{total_contribs} вкладов · {active_days} активных дн. за год</text>
+  <text x="26" y="34" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Календарь активности</text>
+  <text x="852" y="34" text-anchor="end" fill="#16a34a" font-family="'Cascadia Mono',monospace" font-size="11.5" font-weight="700">{total_contribs} вкладов · {active_days} активных дн. за год</text>
 
 {chr(10).join(month_labels_svg)}
 {day_labels_svg}
@@ -636,67 +695,75 @@ def build_heatmap_svg(weeks: list[dict[str, Any]], total_contribs: int, active_d
 {chr(10).join(cells_svg)}
   </g>
 
-  <text x="26" y="192" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
-  <text x="718" y="192" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">Меньше</text>
+  <text x="26" y="192" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
+  <text x="718" y="192" text-anchor="end" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Меньше</text>
 {legend_svg}
-  <text x="852" y="192" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">Больше</text>
+  <text x="852" y="192" text-anchor="end" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Больше</text>
 </svg>
 """
 
 
-def build_projects_svg(repos: list[dict[str, Any]]) -> str:
-    featured = [r for r in repos if r["name"].lower() != USERNAME.lower()][:4]
-    cards = []
-    for idx, r in enumerate(featured):
-        col = idx % 2
-        row = idx // 2
-        cx = 24 + col * 422
-        cy = 54 + row * 94
-        name = r["name"]
-        raw_desc = (r.get("description") or "").strip()
-        if raw_desc.startswith("RU: "):
-            desc = REPO_FALLBACK_DESC.get(name) or raw_desc[4:].split("EN:")[0].strip()
-        else:
-            desc = raw_desc or REPO_FALLBACK_DESC.get(name, "Публичный проект на GitHub")
-        desc = truncate(desc, 56)
-        lang_obj = r.get("primaryLanguage") or {}
-        lname = lang_obj.get("name") or "Code"
-        lcol = DARK_LANG_OVERRIDES.get(lname) or lang_obj.get("color") or LANG_COLORS_FALLBACK.get(lname, "#38bdf8")
-        stars = r.get("stargazerCount", 0)
-        pushed = format_date_short(r.get("pushedAt") or r.get("updatedAt"))
-        cdelay = 0.08 * idx
+def build_project_card_svg(repo: dict[str, Any], index: int) -> str:
+    name = repo["name"]
+    desc = resolve_repo_desc(repo)
+    line1, line2 = wrap_two_lines(desc, line_len=44)
+    lang_obj = repo.get("primaryLanguage") or {}
+    lname = lang_obj.get("name") or "Code"
+    lcol = DARK_LANG_OVERRIDES.get(lname) or lang_obj.get("color") or LANG_COLORS_FALLBACK.get(lname, "#38bdf8")
+    stars = repo.get("stargazerCount", 0)
+    forks = repo.get("forkCount", 0)
+    pushed = format_date_short(repo.get("pushedAt") or repo.get("updatedAt"))
+    delay = 0.08 * index
 
-        cards.append(
-            f'  <g class="p-card" style="animation-delay:{cdelay:.2f}s">\n'
-            f'    <rect x="{cx}" y="{cy}" width="410" height="82" rx="10" fill="#111927" stroke="#24324a"/>\n'
-            f'    <text x="{cx + 16}" y="{cy + 26}" fill="#38bdf8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="14.5" font-weight="700">{esc(name)}</text>\n'
-            f'    <text x="{cx + 394}" y="{cy + 25}" text-anchor="end" fill="#64748b" font-family="\'Cascadia Mono\',monospace" font-size="10.5">upd {esc(pushed)}</text>\n'
-            f'    <text x="{cx + 16}" y="{cy + 47}" fill="#94a3b8" font-family="\'Segoe UI\',\'DejaVu Sans\',sans-serif" font-size="12">{esc(desc)}</text>\n'
-            f'    <circle class="p-dot" cx="{cx + 21}" cy="{cy + 65}" r="4.5" fill="{lcol}"/>\n'
-            f'    <text x="{cx + 32}" y="{cy + 69}" fill="#cbd5e1" font-family="\'Cascadia Mono\',monospace" font-size="11">{esc(lname)}</text>\n'
-            f'    <text x="{cx + 394}" y="{cy + 69}" text-anchor="end" fill="#94a3b8" font-family="\'Cascadia Mono\',monospace" font-size="11">★ {stars}</text>\n'
-            f'  </g>'
-        )
-
-    return f"""<svg width="880" height="248" viewBox="0 0 880 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="430" height="114" viewBox="0 0 430 114" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    @keyframes cardIn {{
-      from {{ opacity: 0; transform: translateY(7px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
+{THEME_CSS}
+    @keyframes accentGlow {{
+      0%, 100% {{ opacity: 0.95; }}
+      50% {{ opacity: 0.65; }}
     }}
     @keyframes dotPulse {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.55; }}
+      50% {{ opacity: 0.5; }}
     }}
-    .p-card {{ animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .p-dot {{ animation: dotPulse 3s ease-in-out infinite; }}
+    .p-wrap {{ opacity: 1; }}
+    .p-top {{ animation: accentGlow 3.6s ease-in-out {delay:.2f}s infinite; }}
+    .p-dot {{ animation: dotPulse 3s ease-in-out {delay:.2f}s infinite; }}
   </style>
-  <rect x="1" y="1" width="878" height="246" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
-  <text x="24" y="34" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Актуальные проекты</text>
-  <text x="854" y="34" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">AUTO-SORTED BY LAST PUSH</text>
-{chr(10).join(cards)}
+  <g class="p-wrap">
+    <rect x="1" y="1" width="428" height="112" rx="12" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.4"/>
+    <rect class="p-top" x="1" y="1" width="428" height="3" rx="1.5" fill="{lcol}"/>
+
+    <text x="18" y="30" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15.5" font-weight="700">{esc(name)}</text>
+    <text x="412" y="29" text-anchor="end" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">upd {esc(pushed)}</text>
+
+    <text x="18" y="53" fill="var(--text-muted)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5">{esc(line1)}</text>
+    <text x="18" y="70" fill="var(--text-muted)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5">{esc(line2)}</text>
+
+    <circle class="p-dot" cx="23" cy="94" r="4.5" fill="{lcol}"/>
+    <text x="34" y="98" fill="var(--text-mid)" font-family="'Cascadia Mono',monospace" font-size="11.5">{esc(lname)}</text>
+    <text x="412" y="98" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">★ {stars}   ⑂ {forks}</text>
+  </g>
 </svg>
 """
+
+
+def build_projects_grid_markdown(repos: list[dict[str, Any]]) -> str:
+    featured = [r for r in repos if r["name"].lower() != USERNAME.lower()][:4]
+    cells: list[str] = []
+    for idx, r in enumerate(featured):
+        svg_name = f"proj_{idx}.svg"
+        (ASSETS_DIR / svg_name).write_text(build_project_card_svg(r, idx), encoding="utf-8", newline="\n")
+        cells.append(
+            f'<a href="{r["url"]}"><img src="assets/{svg_name}" alt="{esc(r["name"])}" width="49%" /></a>'
+        )
+    row1 = " ".join(cells[:2])
+    row2 = " ".join(cells[2:4])
+    lines = ['<div align="center">', "", row1]
+    if row2:
+        lines.extend(["", row2])
+    lines.extend(["", "</div>"])
+    return "\n".join(lines)
 
 
 def build_tech_markdown(techs: list[str]) -> str:
@@ -707,44 +774,6 @@ def build_tech_markdown(techs: list[str]) -> str:
             f"![{t}](https://img.shields.io/badge/{label}-{color}?style=for-the-badge&logo={logo}&logoColor={logo_col})"
         )
     return '<div align="center">\n\n' + "\n".join(badges) + "\n\n</div>"
-
-
-def build_activity_markdown(events: list[dict[str, Any]], repos: list[dict[str, Any]], now_msk: datetime) -> str:
-    rows: list[str] = []
-    for ev in events:
-        etype = ev.get("type", "")
-        repo_name = ev.get("repo", {}).get("name", "")
-        short_repo = repo_name.split("/", 1)[-1]
-        when = format_date_short(ev.get("created_at"))
-        payload = ev.get("payload", {})
-        if etype == "PushEvent":
-            commits = payload.get("commits") or []
-            msg = truncate(commits[-1]["message"].splitlines()[0], 62) if commits else "Обновление кода"
-            rows.append(f"| `{when}` | Push в **[{short_repo}](https://github.com/{repo_name})** | {esc(msg)} |")
-        elif etype == "CreateEvent":
-            ref_type = payload.get("ref_type", "repository")
-            rows.append(f"| `{when}` | Создан `{ref_type}` **[{short_repo}](https://github.com/{repo_name})** | Инициализация / новая ветка |")
-        elif etype == "ReleaseEvent":
-            tag = payload.get("release", {}).get("tag_name", "")
-            rows.append(f"| `{when}` | Релиз **[{short_repo}](https://github.com/{repo_name})** | `{tag}` |")
-        if len(rows) >= 5:
-            break
-
-    if not rows:
-        for r in [x for x in repos if x["name"].lower() != USERNAME.lower()][:4]:
-            when = format_date_short(r.get("pushedAt") or r.get("updatedAt"))
-            desc = (r.get("description") or "") or REPO_FALLBACK_DESC.get(r["name"], "Обновление репозитория")
-            if desc.startswith("RU: "):
-                desc = desc[4:].split("EN:")[0].strip()
-            rows.append(f"| `{when}` | **[{r['name']}]({r['url']})** | {truncate(desc, 60)} |")
-
-    table = "\n".join([
-        "| Дата (MSK) | Событие | Детали |",
-        "|---|---|---|",
-        *rows,
-    ])
-    ts = now_msk.strftime("%d.%m.%Y %H:%M MSK")
-    return f"{table}\n\n<sub>Последнее автообновление данных: **{ts}** (GitHub Actions)</sub>"
 
 
 def build_daily_views_markdown(now_msk: datetime) -> str:
@@ -775,6 +804,41 @@ def build_footer_stats_markdown(stats: dict[str, Any], created_at: str | None, n
         f'<img src="https://img.shields.io/badge/ON%20GITHUB-{days_on_gh}%20DAYS%20(since%20{since_year})-334155?style=for-the-badge" alt="On GitHub" />',
     ]
     return '<div align="center">\n\n' + "\n".join(badges) + "\n\n</div>"
+
+
+def build_activity_markdown(events: list[dict[str, Any]], repos: list[dict[str, Any]], now_msk: datetime) -> str:
+    rows: list[str] = []
+    for ev in events:
+        etype = ev.get("type", "")
+        repo_name = ev.get("repo", {}).get("name", "")
+        short_repo = repo_name.split("/", 1)[-1]
+        when = format_date_short(ev.get("created_at"))
+        payload = ev.get("payload", {})
+        if etype == "PushEvent":
+            commits = payload.get("commits") or []
+            msg = truncate(commits[-1]["message"].splitlines()[0], 62) if commits else "Обновление кода"
+            rows.append(f"| `{when}` | Push в **[{short_repo}](https://github.com/{repo_name})** | {esc(msg)} |")
+        elif etype == "CreateEvent":
+            ref_type = payload.get("ref_type", "repository")
+            rows.append(f"| `{when}` | Создан `{ref_type}` **[{short_repo}](https://github.com/{repo_name})** | Инициализация / новая ветка |")
+        elif etype == "ReleaseEvent":
+            tag = payload.get("release", {}).get("tag_name", "")
+            rows.append(f"| `{when}` | Релиз **[{short_repo}](https://github.com/{repo_name})** | `{tag}` |")
+        if len(rows) >= 5:
+            break
+
+    if not rows:
+        for r in [x for x in repos if x["name"].lower() != USERNAME.lower()][:4]:
+            when = format_date_short(r.get("pushedAt") or r.get("updatedAt"))
+            rows.append(f"| `{when}` | **[{r['name']}]({r['url']})** | {truncate(resolve_repo_desc(r), 60)} |")
+
+    table = "\n".join([
+        "| Дата (MSK) | Событие | Детали |",
+        "|---|---|---|",
+        *rows,
+    ])
+    ts = now_msk.strftime("%d.%m.%Y %H:%M MSK")
+    return f"{table}\n\n<sub>Последнее автообновление данных: **{ts}** (GitHub Actions)</sub>"
 
 
 def replace_block(text: str, tag: str, content: str) -> str:
@@ -825,19 +889,26 @@ def main() -> None:
         encoding="utf-8",
         newline="\n",
     )
-    (ASSETS_DIR / "projects.svg").write_text(build_projects_svg(repos), encoding="utf-8", newline="\n")
+
+    # Remove legacy combined projects.svg if present
+    legacy_proj = ASSETS_DIR / "projects.svg"
+    if legacy_proj.exists():
+        legacy_proj.unlink()
+
+    projects_md = build_projects_grid_markdown(repos)
 
     if README_PATH.exists():
         readme = README_PATH.read_text(encoding="utf-8")
         readme = replace_block(readme, "AUTO_VIEWS_DAILY", build_daily_views_markdown(now_msk))
         readme = replace_block(readme, "AUTO_TECH", build_tech_markdown(recent_techs))
+        readme = replace_block(readme, "AUTO_PROJECTS", projects_md)
         readme = replace_block(readme, "AUTO_ACTIVITY", build_activity_markdown(events, repos, now_msk))
         readme = replace_block(readme, "AUTO_FOOTER_STATS", build_footer_stats_markdown(stats, user.get("createdAt"), now_msk))
         README_PATH.write_text(readme, encoding="utf-8", newline="\n")
 
     print(
         f"Profile assets updated: repos={stats['public_repos']}, "
-        f"contribs={stats['total_contributions']}, active_days={active_days}, techs={recent_techs}"
+        f"contribs={stats['total_contributions']}, langs={[l[0] for l in langs]}"
     )
 
 
