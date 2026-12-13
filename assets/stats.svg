@@ -1,96 +1,76 @@
-<svg width="880" height="250" viewBox="0 0 880 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="880" height="208" viewBox="0 0 880 208" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="langBarClip">
-      <rect x="472" y="68" width="378" height="12" rx="6"/>
+      <rect x="472" y="58" width="378" height="12" rx="6"/>
     </clipPath>
   </defs>
 
-  <rect x="1" y="1" width="878" height="248" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
-  <line x1="448" y1="20" x2="448" y2="230" stroke="#1e293b" stroke-width="1.2"/>
+  <rect x="1" y="1" width="878" height="206" rx="14" fill="#0d1117" stroke="#243045" stroke-width="1.4"/>
+  <line x1="448" y1="20" x2="448" y2="188" stroke="#1e293b" stroke-width="1.2"/>
 
-  <!-- Left Title -->
   <text x="28" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Статистика GitHub</text>
   <text x="424" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">LIVE GRAPHQL</text>
 
-  <rect x="28" y="56" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>
-  <text x="40" y="74" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
-  <text x="40" y="94" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">26</text>
-  <rect x="166" y="56" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>
-  <text x="178" y="74" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">КОММИТЫ (ГОД)</text>
-  <text x="178" y="94" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">20</text>
-  <rect x="304" y="56" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>
-  <text x="316" y="74" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ТЕКУЩИЙ СТРИК</text>
-  <text x="316" y="94" fill="#f59e0b" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
-  <rect x="28" y="114" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>
-  <text x="40" y="132" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕКОРД СТРИКА</text>
-  <text x="40" y="152" fill="#a855f7" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
-  <rect x="166" y="114" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>
-  <text x="178" y="132" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕПОЗИТОРИИ</text>
-  <text x="178" y="152" fill="#60a5fa" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">5</text>
-  <rect x="304" y="114" width="128" height="48" rx="8" fill="#111927" stroke="#233046"/>
-  <text x="316" y="132" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ЗВЁЗДЫ</text>
-  <text x="316" y="152" fill="#fb7185" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">0</text>
+  <rect x="28" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
+  <text x="40" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
+  <text x="40" y="99" fill="#38bdf8" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">26</text>
+  <rect x="166" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
+  <text x="178" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">КОММИТЫ (ГОД)</text>
+  <text x="178" y="99" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">20</text>
+  <rect x="304" y="56" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
+  <text x="316" y="76" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ТЕКУЩИЙ СТРИК</text>
+  <text x="316" y="99" fill="#f59e0b" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
+  <rect x="28" y="120" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
+  <text x="40" y="140" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕКОРД СТРИКА</text>
+  <text x="40" y="163" fill="#a855f7" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
+  <rect x="166" y="120" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
+  <text x="178" y="140" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">РЕПОЗИТОРИИ</text>
+  <text x="178" y="163" fill="#60a5fa" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">5</text>
+  <rect x="304" y="120" width="128" height="54" rx="8" fill="#111927" stroke="#233046"/>
+  <text x="316" y="140" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">АКТИВНЫХ ДНЕЙ</text>
+  <text x="316" y="163" fill="#39d353" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">5</text>
 
-  <text x="28" y="182" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="10.5">АКТИВНОСТЬ ЗА ПОСЛЕДНИЕ 16 НЕДЕЛЬ</text>
-  <rect x="28" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="53" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="78" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="103" y="190" width="18" height="34" rx="3" fill="#38bdf8"/>
-  <rect x="128" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="153" y="197" width="18" height="27" rx="3" fill="#38bdf8"/>
-  <rect x="178" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="203" y="210" width="18" height="14" rx="3" fill="#0ea5e9"/>
-  <rect x="228" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="253" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="278" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="303" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="328" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="353" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="378" y="220" width="18" height="4" rx="3" fill="#1e293b"/>
-  <rect x="403" y="214" width="18" height="10" rx="3" fill="#0369a1"/>
-
-  <!-- Right Title -->
   <text x="472" y="36" fill="#f8fafc" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
   <text x="848" y="36" text-anchor="end" fill="#64748b" font-family="'Cascadia Mono',monospace" font-size="11">PUBLIC REPOS</text>
 
-  <rect x="472" y="68" width="378" height="12" rx="6" fill="#131c2e"/>
+  <rect x="472" y="58" width="378" height="12" rx="6" fill="#131c2e"/>
   <g clip-path="url(#langBarClip)">
-  <rect x="472.0" y="68" width="198.3" height="12" fill="#3572A5"/>
-  <rect x="670.3" y="68" width="108.0" height="12" fill="#e34c26"/>
-  <rect x="778.4" y="68" width="65.6" height="12" fill="#f1e05a"/>
-  <rect x="844.0" y="68" width="4.0" height="12" fill="#C1F12E"/>
-  <rect x="848.0" y="68" width="4.0" height="12" fill="#5391FE"/>
-  <rect x="852.0" y="68" width="0.0" height="12" fill="#64748b"/>
+  <rect x="472.0" y="58" width="198.3" height="12" fill="#3572A5"/>
+  <rect x="670.3" y="58" width="108.0" height="12" fill="#e34c26"/>
+  <rect x="778.4" y="58" width="65.6" height="12" fill="#f1e05a"/>
+  <rect x="844.0" y="58" width="4.0" height="12" fill="#C1F12E"/>
+  <rect x="848.0" y="58" width="4.0" height="12" fill="#5391FE"/>
+  <rect x="852.0" y="58" width="0.0" height="12" fill="#64748b"/>
   </g>
 
-  <circle cx="480" cy="100" r="5" fill="#3572A5"/>
-  <text x="494" y="104" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">Python</text>
-  <rect x="602" y="95" width="185" height="8" rx="4" fill="#131c2e"/>
-  <rect x="602" y="95" width="97" height="8" rx="4" fill="#3572A5"/>
-  <text x="848" y="104" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11.5">52.5%</text>
-  <circle cx="480" cy="123" r="5" fill="#e34c26"/>
-  <text x="494" y="127" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">HTML</text>
-  <rect x="602" y="118" width="185" height="8" rx="4" fill="#131c2e"/>
-  <rect x="602" y="118" width="53" height="8" rx="4" fill="#e34c26"/>
-  <text x="848" y="127" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11.5">28.6%</text>
-  <circle cx="480" cy="146" r="5" fill="#f1e05a"/>
-  <text x="494" y="150" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">JavaScript</text>
-  <rect x="602" y="141" width="185" height="8" rx="4" fill="#131c2e"/>
-  <rect x="602" y="141" width="32" height="8" rx="4" fill="#f1e05a"/>
-  <text x="848" y="150" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11.5">17.4%</text>
-  <circle cx="480" cy="169" r="5" fill="#C1F12E"/>
-  <text x="494" y="173" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">Batchfile</text>
-  <rect x="602" y="164" width="185" height="8" rx="4" fill="#131c2e"/>
-  <rect x="602" y="164" width="4" height="8" rx="4" fill="#C1F12E"/>
-  <text x="848" y="173" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11.5">0.6%</text>
-  <circle cx="480" cy="192" r="5" fill="#5391FE"/>
-  <text x="494" y="196" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">PowerShell</text>
-  <rect x="602" y="187" width="185" height="8" rx="4" fill="#131c2e"/>
-  <rect x="602" y="187" width="4" height="8" rx="4" fill="#5391FE"/>
-  <text x="848" y="196" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11.5">0.5%</text>
-  <circle cx="480" cy="215" r="5" fill="#64748b"/>
-  <text x="494" y="219" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">Other</text>
-  <rect x="602" y="210" width="185" height="8" rx="4" fill="#131c2e"/>
-  <rect x="602" y="210" width="4" height="8" rx="4" fill="#64748b"/>
-  <text x="848" y="219" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11.5">0.5%</text>
+  <circle cx="480" cy="90" r="4.5" fill="#3572A5"/>
+  <text x="494" y="94" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12" font-weight="600">Python</text>
+  <rect x="602" y="86" width="185" height="7" rx="3.5" fill="#131c2e"/>
+  <rect x="602" y="86" width="97" height="7" rx="3.5" fill="#3572A5"/>
+  <text x="848" y="94" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">52.5%</text>
+  <circle cx="480" cy="110" r="4.5" fill="#e34c26"/>
+  <text x="494" y="114" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12" font-weight="600">HTML</text>
+  <rect x="602" y="106" width="185" height="7" rx="3.5" fill="#131c2e"/>
+  <rect x="602" y="106" width="53" height="7" rx="3.5" fill="#e34c26"/>
+  <text x="848" y="114" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">28.6%</text>
+  <circle cx="480" cy="130" r="4.5" fill="#f1e05a"/>
+  <text x="494" y="134" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12" font-weight="600">JavaScript</text>
+  <rect x="602" y="126" width="185" height="7" rx="3.5" fill="#131c2e"/>
+  <rect x="602" y="126" width="32" height="7" rx="3.5" fill="#f1e05a"/>
+  <text x="848" y="134" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">17.4%</text>
+  <circle cx="480" cy="150" r="4.5" fill="#C1F12E"/>
+  <text x="494" y="154" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12" font-weight="600">Batchfile</text>
+  <rect x="602" y="146" width="185" height="7" rx="3.5" fill="#131c2e"/>
+  <rect x="602" y="146" width="4" height="7" rx="3.5" fill="#C1F12E"/>
+  <text x="848" y="154" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">0.6%</text>
+  <circle cx="480" cy="170" r="4.5" fill="#5391FE"/>
+  <text x="494" y="174" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12" font-weight="600">PowerShell</text>
+  <rect x="602" y="166" width="185" height="7" rx="3.5" fill="#131c2e"/>
+  <rect x="602" y="166" width="4" height="7" rx="3.5" fill="#5391FE"/>
+  <text x="848" y="174" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">0.5%</text>
+  <circle cx="480" cy="190" r="4.5" fill="#64748b"/>
+  <text x="494" y="194" fill="#e2e8f0" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12" font-weight="600">Other</text>
+  <rect x="602" y="186" width="185" height="7" rx="3.5" fill="#131c2e"/>
+  <rect x="602" y="186" width="4" height="7" rx="3.5" fill="#64748b"/>
+  <text x="848" y="194" text-anchor="end" fill="#94a3b8" font-family="'Cascadia Mono',monospace" font-size="11">0.5%</text>
 </svg>

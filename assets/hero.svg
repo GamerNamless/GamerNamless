@@ -1,98 +1,65 @@
-<svg width="880" height="220" viewBox="0 0 880 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="880" height="214" viewBox="0 0 880 214" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="220" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="214" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0b101b"/>
       <stop offset="55%" stop-color="#111827"/>
       <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
     <linearGradient id="accentLine" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="28%" stop-color="#ef476f"/>
-      <stop offset="55%" stop-color="#a855f7"/>
-      <stop offset="82%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#22c55e"/>
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
     </linearGradient>
-    <linearGradient id="titleGrad" x1="42" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="titleGrad" x1="34" y1="0" x2="430" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#f8fafc"/>
       <stop offset="65%" stop-color="#bae6fd"/>
       <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.55"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.7" opacity="0.5"/>
     </pattern>
   </defs>
 
-  <rect x="1" y="1" width="878" height="218" rx="16" fill="url(#bgGrad)" stroke="#26334a" stroke-width="1.5"/>
-  <rect x="2" y="2" width="876" height="216" rx="15" fill="url(#grid)"/>
+  <rect x="1" y="1" width="878" height="212" rx="16" fill="url(#bgGrad)" stroke="#26334a" stroke-width="1.5"/>
+  <rect x="2" y="2" width="876" height="210" rx="15" fill="url(#grid)"/>
   <rect x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
 
-  <!-- Decorative glow -->
-  <circle cx="775" cy="110" r="88" fill="#38bdf8" opacity="0.06"/>
-  <circle cx="140" cy="70" r="95" fill="#8b5cf6" opacity="0.06"/>
+  <circle cx="760" cy="80" r="110" fill="#0ea5e9" opacity="0.06"/>
+  <circle cx="140" cy="70" r="95" fill="#22c55e" opacity="0.05"/>
 
-  <!-- Terminal dots + prompt -->
+  <!-- Terminal header -->
   <circle cx="34" cy="30" r="5" fill="#ef4444"/>
   <circle cx="52" cy="30" r="5" fill="#f59e0b"/>
   <circle cx="70" cy="30" r="5" fill="#22c55e"/>
-  <text x="88" y="34" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12">~/github/GamerNamless — zsh</text>
+  <text x="88" y="34" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12">~/github/GamerNamless — bash</text>
 
-  <!-- Live pulse badge -->
-  <rect x="520" y="18" width="176" height="24" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
-  <circle cx="536" cy="30" r="4" fill="#22c55e">
-    <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
+  <!-- Live status badge -->
+  <rect x="668" y="18" width="180" height="24" rx="12" fill="#0f172a" stroke="#1e3a5f"/>
+  <circle cx="684" cy="30" r="4" fill="#22c55e">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
   </circle>
-  <text x="547" y="34" fill="#94a3b8" font-family="'Cascadia Mono','Consolas',monospace" font-size="11">AUTO-SYNC · ACTIVE</text>
+  <text x="696" y="34" fill="#94a3b8" font-family="'Cascadia Mono','Consolas',monospace" font-size="11">AUTO-SYNC · ACTIVE</text>
 
-  <!-- Name & Subtitle -->
-  <text x="34" y="88" fill="url(#titleGrad)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.5">GamerNamless</text>
-  <text x="36" y="118" fill="#cbd5e1" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Python &amp; Desktop Tools · Automation · Stream Overlays · Terminal Graphics</text>
-  <text x="36" y="143" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">&gt; building clean utilities, PySide6 apps &amp; real-time tools for Windows / Linux</text>
+  <!-- Title & Bio -->
+  <text x="34" y="88" fill="url(#titleGrad)" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="40" font-weight="800" letter-spacing="0.4">GamerNamless</text>
+  <text x="36" y="116" fill="#cbd5e1" font-family="'Segoe UI','Ubuntu','DejaVu Sans',sans-serif" font-size="15" font-weight="500">Linux · Open Source · Pet-Projects · Automation</text>
+  <text x="36" y="140" fill="#64748b" font-family="'Cascadia Mono','Consolas','DejaVu Sans Mono',monospace" font-size="12.5">$ echo "making useful things for fun and sharing them openly"</text>
 
-  <!-- Metric Pills -->
+  <!-- Full-width balanced metric pills -->
   <g font-family="'Cascadia Mono','Consolas',monospace" font-size="11.5">
-    <rect x="34" y="164" width="142" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="48" y="183" fill="#94a3b8">REPOS:</text>
-    <text x="100" y="183" fill="#38bdf8" font-weight="700">5</text>
+    <rect x="34" y="162" width="166" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="50" y="181" fill="#94a3b8">REPOS:</text>
+    <text x="106" y="181" fill="#38bdf8" font-weight="700">5</text>
 
-    <rect x="186" y="164" width="184" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="200" y="183" fill="#94a3b8">CONTRIBS:</text>
-    <text x="274" y="183" fill="#22c55e" font-weight="700">26</text>
+    <rect x="212" y="162" width="204" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="228" y="181" fill="#94a3b8">CONTRIBS:</text>
+    <text x="304" y="181" fill="#22c55e" font-weight="700">26</text>
 
-    <rect x="380" y="164" width="174" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="394" y="183" fill="#94a3b8">TOP:</text>
-    <text x="432" y="183" fill="#f59e0b" font-weight="700">Python</text>
+    <rect x="428" y="162" width="194" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="444" y="181" fill="#94a3b8">MAIN LANG:</text>
+    <text x="528" y="181" fill="#f59e0b" font-weight="700">Python</text>
 
-    <rect x="564" y="164" width="152" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="576" y="183" fill="#64748b" font-size="10.5">13.12.2026 18:26 MSK</text>
-  </g>
-
-  <!-- Animated TrueColor ANSI art block -->
-  <g>
-    <rect x="724" y="42" width="124" height="134" rx="12" fill="#090d16" stroke="#24324a"/>
-    <rect x="768" y="54" width="16" height="16" rx="3" fill="#f59e0b" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.70s" repeatCount="indefinite"/></rect>
-    <rect x="786" y="54" width="16" height="16" rx="3" fill="#ef476f" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.95s" repeatCount="indefinite"/></rect>
-    <rect x="750" y="72" width="16" height="16" rx="3" fill="#eab308" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.70s" repeatCount="indefinite"/></rect>
-    <rect x="768" y="72" width="16" height="16" rx="3" fill="#f59e0b" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.95s" repeatCount="indefinite"/></rect>
-    <rect x="786" y="72" width="16" height="16" rx="3" fill="#ef476f" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.20s" repeatCount="indefinite"/></rect>
-    <rect x="804" y="72" width="16" height="16" rx="3" fill="#f43f5e" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.45s" repeatCount="indefinite"/></rect>
-    <rect x="750" y="90" width="16" height="16" rx="3" fill="#84cc16" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.95s" repeatCount="indefinite"/></rect>
-    <rect x="768" y="90" width="16" height="16" rx="3" fill="#a3e635" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.20s" repeatCount="indefinite"/></rect>
-    <rect x="786" y="90" width="16" height="16" rx="3" fill="#fb923c" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.45s" repeatCount="indefinite"/></rect>
-    <rect x="804" y="90" width="16" height="16" rx="3" fill="#fb7185" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.70s" repeatCount="indefinite"/></rect>
-    <rect x="732" y="108" width="16" height="16" rx="3" fill="#22c55e" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.95s" repeatCount="indefinite"/></rect>
-    <rect x="750" y="108" width="16" height="16" rx="3" fill="#34d399" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.20s" repeatCount="indefinite"/></rect>
-    <rect x="768" y="108" width="16" height="16" rx="3" fill="#38bdf8" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.45s" repeatCount="indefinite"/></rect>
-    <rect x="786" y="108" width="16" height="16" rx="3" fill="#818cf8" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.70s" repeatCount="indefinite"/></rect>
-    <rect x="804" y="108" width="16" height="16" rx="3" fill="#a855f7" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.95s" repeatCount="indefinite"/></rect>
-    <rect x="822" y="108" width="16" height="16" rx="3" fill="#c084fc" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="4.20s" repeatCount="indefinite"/></rect>
-    <rect x="732" y="126" width="16" height="16" rx="3" fill="#10b981" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.20s" repeatCount="indefinite"/></rect>
-    <rect x="750" y="126" width="16" height="16" rx="3" fill="#06b6d4" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.45s" repeatCount="indefinite"/></rect>
-    <rect x="804" y="126" width="16" height="16" rx="3" fill="#6366f1" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="4.20s" repeatCount="indefinite"/></rect>
-    <rect x="822" y="126" width="16" height="16" rx="3" fill="#8b5cf6" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="4.45s" repeatCount="indefinite"/></rect>
-    <rect x="732" y="144" width="16" height="16" rx="3" fill="#38bdf8" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.45s" repeatCount="indefinite"/></rect>
-    <rect x="750" y="144" width="16" height="16" rx="3" fill="#60a5fa" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.70s" repeatCount="indefinite"/></rect>
-    <rect x="804" y="144" width="16" height="16" rx="3" fill="#3b82f6" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="4.45s" repeatCount="indefinite"/></rect>
-    <rect x="822" y="144" width="16" height="16" rx="3" fill="#6366f1" opacity="0.92"><animate attributeName="opacity" values="0.72;1;0.72" dur="4.70s" repeatCount="indefinite"/></rect>
-    <text x="786" y="194" text-anchor="middle" fill="#64748b" font-family="'Cascadia Mono','Consolas',monospace" font-size="10.5">TRUECOLOR 24-BIT</text>
+    <rect x="634" y="162" width="214" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="650" y="181" fill="#64748b" font-size="11">UPD: 13.12.2026 18:36 MSK</text>
   </g>
 </svg>
