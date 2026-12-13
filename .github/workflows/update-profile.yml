@@ -2,7 +2,8 @@ name: Update Profile Dashboard
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    # 21:05 UTC = 00:05 MSK (daily 24h counter reset) + refreshes every 6h
+    - cron: "5 3,9,15,21 * * *"
   workflow_dispatch:
   push:
     branches:

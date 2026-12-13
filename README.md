@@ -4,8 +4,10 @@
 
 <br /><br />
 
-<img src="https://komarev.com/ghpvc/?username=GamerNamless&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile Views" />
+<!-- AUTO_VIEWS_DAILY:START -->
+<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-13&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
 <a href="https://github.com/GamerNamless?tab=repositories"><img src="https://img.shields.io/badge/GitHub-GamerNamless-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
+<!-- AUTO_VIEWS_DAILY:END -->
 
 </div>
 
@@ -27,7 +29,7 @@
 ![Batchfile](https://img.shields.io/badge/Windows%20CMD-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 ![Shell](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
-![PySide6](https://img.shields.io/badge/PySide6%20(Qt6)-41CD52?style=for-the-badge&logo=qt&logoColor=white)
+![PySide6](https://img.shields.io/badge/PySide6%20Qt6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=111111)
@@ -76,11 +78,27 @@
 | `04.10.2026` | **[StreamHub](https://github.com/GamerNamless/StreamHub)** | Автономная панель донатов и OBS-оверлей на Electron: перехв… |
 | `20.09.2026` | **[Minecraft-Picture-Generator](https://github.com/GamerNamless/Minecraft-Picture-Generator)** | Веб-генератор пиксель-арта и картин для Minecraft |
 
-<sub>Последнее автообновление данных: **13.12.2026 18:36 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **13.12.2026 18:45 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
 
+### Общая статистика профиля
+
+<!-- AUTO_FOOTER_STATS:START -->
 <div align="center">
-  <sub>Профиль автоматически обновляется каждые 6 часов через GitHub Actions</sub>
+
+<img src="https://komarev.com/ghpvc/?username=GamerNamless&color=22c55e&style=for-the-badge&label=TOTAL+VIEWS" alt="Total Profile Views" />
+<img src="https://img.shields.io/github/followers/GamerNamless?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />
+<img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
+<img src="https://img.shields.io/badge/PUBLIC%20REPOS-5-6366f1?style=for-the-badge" alt="Public Repos" />
+<img src="https://img.shields.io/badge/ACTIVE%20DAYS-5-10b981?style=for-the-badge" alt="Active Days" />
+<img src="https://img.shields.io/badge/ON%20GITHUB-314%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
+
+</div>
+<!-- AUTO_FOOTER_STATS:END -->
+
+<div align="center">
+  <br />
+  <sub>Счётчики визитов обновляются при каждом открытии страницы · Графики, язык и 24ч-сброс обновляются автоматически через GitHub Actions</sub>
 </div>

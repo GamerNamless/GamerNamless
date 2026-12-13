@@ -56,7 +56,7 @@ TECH_BADGE_MAP: dict[str, tuple[str, str, str, str]] = {
     "C#": ("C%23", "239120", "csharp", "white"),
     "Go": ("Go", "00ADD8", "go", "white"),
     "Rust": ("Rust", "000000", "rust", "white"),
-    "PySide6": ("PySide6%20(Qt6)", "41CD52", "qt", "white"),
+    "PySide6": ("PySide6%20Qt6", "41CD52", "qt", "white"),
     "Electron": ("Electron", "47848F", "electron", "white"),
     "Node.js": ("Node.js", "339933", "nodedotjs", "white"),
     "Docker": ("Docker", "2496ED", "docker", "white"),
@@ -350,6 +350,7 @@ def format_date_short(iso_str: str | None) -> str:
 def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
     updated_lbl = now_msk.strftime("%d.%m.%Y %H:%M MSK")
     top_lang = esc(stats["top_lang"])
+    top_pct = f"{stats['top_lang_pct']:.1f}%"
     repos_cnt = stats["public_repos"]
     contribs = stats["total_contributions"]
 
@@ -402,20 +403,20 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
 
   <!-- Full-width balanced metric pills -->
   <g font-family="'Cascadia Mono','Consolas',monospace" font-size="11.5">
-    <rect x="34" y="162" width="166" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="50" y="181" fill="#94a3b8">REPOS:</text>
-    <text x="106" y="181" fill="#38bdf8" font-weight="700">{repos_cnt}</text>
+    <rect x="34" y="162" width="144" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="48" y="181" fill="#94a3b8">REPOS:</text>
+    <text x="102" y="181" fill="#38bdf8" font-weight="700">{repos_cnt}</text>
 
-    <rect x="212" y="162" width="204" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="228" y="181" fill="#94a3b8">CONTRIBS:</text>
-    <text x="304" y="181" fill="#22c55e" font-weight="700">{contribs}</text>
+    <rect x="190" y="162" width="182" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="204" y="181" fill="#94a3b8">CONTRIBS:</text>
+    <text x="280" y="181" fill="#22c55e" font-weight="700">{contribs}</text>
 
-    <rect x="428" y="162" width="194" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="444" y="181" fill="#94a3b8">MAIN LANG:</text>
-    <text x="528" y="181" fill="#f59e0b" font-weight="700">{top_lang}</text>
+    <rect x="384" y="162" width="238" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
+    <text x="398" y="181" fill="#94a3b8">TOP:</text>
+    <text x="436" y="181" fill="#f59e0b" font-weight="700">{top_lang} ({top_pct})</text>
 
     <rect x="634" y="162" width="214" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
-    <text x="650" y="181" fill="#64748b" font-size="11">UPD: {esc(updated_lbl)}</text>
+    <text x="648" y="181" fill="#64748b" font-size="11">UPD: {esc(updated_lbl)}</text>
   </g>
 </svg>
 """
@@ -681,6 +682,36 @@ def build_activity_markdown(events: list[dict[str, Any]], repos: list[dict[str, 
     return f"{table}\n\n<sub>Последнее автообновление данных: **{ts}** (GitHub Actions)</sub>"
 
 
+def build_daily_views_markdown(now_msk: datetime) -> str:
+    day_key = now_msk.strftime("%Y-%m-%d")
+    return (
+        f'<img src="https://komarev.com/ghpvc/?username={USERNAME}-{day_key}&color=0ea5e9'
+        f'&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />\n'
+        f'<a href="https://github.com/{USERNAME}?tab=repositories">'
+        f'<img src="https://img.shields.io/badge/GitHub-{USERNAME}-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>'
+    )
+
+
+def build_footer_stats_markdown(stats: dict[str, Any], created_at: str | None, now_msk: datetime) -> str:
+    since_year = (created_at or "2026")[:4]
+    days_on_gh = 0
+    if created_at:
+        try:
+            dt = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+            days_on_gh = max(1, (now_msk - dt.astimezone(MSK_TZ)).days)
+        except Exception:
+            days_on_gh = 0
+    badges = [
+        f'<img src="https://komarev.com/ghpvc/?username={USERNAME}&color=22c55e&style=for-the-badge&label=TOTAL+VIEWS" alt="Total Profile Views" />',
+        f'<img src="https://img.shields.io/github/followers/{USERNAME}?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />',
+        f'<img src="https://img.shields.io/github/stars/{USERNAME}?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />',
+        f'<img src="https://img.shields.io/badge/PUBLIC%20REPOS-{stats["public_repos"]}-6366f1?style=for-the-badge" alt="Public Repos" />',
+        f'<img src="https://img.shields.io/badge/ACTIVE%20DAYS-{stats["active_days"]}-10b981?style=for-the-badge" alt="Active Days" />',
+        f'<img src="https://img.shields.io/badge/ON%20GITHUB-{days_on_gh}%20DAYS%20(since%20{since_year})-334155?style=for-the-badge" alt="On GitHub" />',
+    ]
+    return '<div align="center">\n\n' + "\n".join(badges) + "\n\n</div>"
+
+
 def replace_block(text: str, tag: str, content: str) -> str:
     pattern = re.compile(
         rf"(<!-- {tag}:START -->)(.*?)(<!-- {tag}:END -->)",
@@ -704,6 +735,7 @@ def main() -> None:
     cur_streak, longest_streak, active_days = compute_streaks(weeks)
     langs = aggregate_languages(repos)
     top_lang = langs[0][0] if langs else "Python"
+    top_lang_pct = langs[0][2] if langs else 100.0
     recent_techs = detect_recent_technologies(repos)
 
     total_stars = sum(int(r.get("stargazerCount", 0)) for r in repos)
@@ -716,6 +748,7 @@ def main() -> None:
         "active_days": active_days,
         "stars": total_stars,
         "top_lang": top_lang,
+        "top_lang_pct": top_lang_pct,
     }
 
     now_msk = datetime.now(MSK_TZ)
@@ -731,8 +764,10 @@ def main() -> None:
 
     if README_PATH.exists():
         readme = README_PATH.read_text(encoding="utf-8")
+        readme = replace_block(readme, "AUTO_VIEWS_DAILY", build_daily_views_markdown(now_msk))
         readme = replace_block(readme, "AUTO_TECH", build_tech_markdown(recent_techs))
         readme = replace_block(readme, "AUTO_ACTIVITY", build_activity_markdown(events, repos, now_msk))
+        readme = replace_block(readme, "AUTO_FOOTER_STATS", build_footer_stats_markdown(stats, user.get("createdAt"), now_msk))
         README_PATH.write_text(readme, encoding="utf-8", newline="\n")
 
     print(
