@@ -53,7 +53,7 @@
 
     <rect x="190" y="162" width="182" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
     <text x="204" y="181" fill="#94a3b8">CONTRIBS:</text>
-    <text x="280" y="181" fill="#22c55e" font-weight="700">27</text>
+    <text x="280" y="181" fill="#22c55e" font-weight="700">33</text>
 
     <rect x="384" y="162" width="238" height="30" rx="8" fill="#131c2e" stroke="#26354d"/>
     <text x="398" y="181" fill="#94a3b8">TOP:</text>
