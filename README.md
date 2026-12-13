@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="GamerNamless Hero Banner" width="100%" />
+<!-- AUTO_HERO:START -->
+<img src="assets/hero_f3bd16f3.svg" alt="GamerNamless Hero Banner" width="100%" />
+<!-- AUTO_HERO:END -->
 
 <br /><br />
 
@@ -43,15 +45,17 @@
 
 ### Живая статистика и активность
 
+<!-- AUTO_STATS:START -->
 <div align="center">
 
-<img src="assets/stats.svg" alt="GitHub Live Stats" width="100%" />
+<img src="assets/stats_e893fc3c.svg" alt="GitHub Live Stats" width="100%" />
 
 <br /><br />
 
-<img src="assets/heatmap.svg" alt="Contribution Activity Calendar" width="100%" />
+<img src="assets/heatmap_29b32fd9.svg" alt="Contribution Activity Calendar" width="100%" />
 
 </div>
+<!-- AUTO_STATS:END -->
 
 ---
 
@@ -60,9 +64,9 @@
 <!-- AUTO_PROJECTS:START -->
 <div align="center">
 
-<a href="https://github.com/GamerNamless/TrayMinimizer"><img src="assets/proj_0.svg" alt="TrayMinimizer" width="49%" /></a> <a href="https://github.com/GamerNamless/ansi-studio"><img src="assets/proj_1.svg" alt="ansi-studio" width="49%" /></a>
+<a href="https://github.com/GamerNamless/TrayMinimizer"><img src="assets/proj_TrayMinimizer_7979743e.svg" alt="TrayMinimizer" width="49%" /></a> <a href="https://github.com/GamerNamless/ansi-studio"><img src="assets/proj_ansi-studio_25be478a.svg" alt="ansi-studio" width="49%" /></a>
 
-<a href="https://github.com/GamerNamless/TTL-custom"><img src="assets/proj_2.svg" alt="TTL-custom" width="49%" /></a> <a href="https://github.com/GamerNamless/StreamHub"><img src="assets/proj_3.svg" alt="StreamHub" width="49%" /></a>
+<a href="https://github.com/GamerNamless/TTL-custom"><img src="assets/proj_TTL-custom_3e731ce9.svg" alt="TTL-custom" width="49%" /></a> <a href="https://github.com/GamerNamless/StreamHub"><img src="assets/proj_StreamHub_7cdb02b4.svg" alt="StreamHub" width="49%" /></a>
 
 </div>
 <!-- AUTO_PROJECTS:END -->
@@ -74,12 +78,12 @@
 <!-- AUTO_ACTIVITY:START -->
 | Дата (MSK) | Событие | Детали |
 |---|---|---|
-| `13.12.2026` | **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Windows 10/11 utility that adds a Minimize-to-Tray button t… |
+| `13.12.2026` | **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Кнопка «Свернуть в трей» в заголовке любых окон Windows 10/… |
 | `13.12.2026` | **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** | Кроссплатформенный HiDPI-редактор 24-bit TrueColor графики… |
 | `20.10.2026` | **[TTL-custom](https://github.com/GamerNamless/TTL-custom)** | Утилита для мгновенной смены TTL в Windows без перезагрузки… |
 | `04.10.2026` | **[StreamHub](https://github.com/GamerNamless/StreamHub)** | Автономная панель донатов и OBS-оверлей на Electron в реаль… |
 
-<sub>Последнее автообновление данных: **13.12.2026 20:19 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **13.12.2026 20:22 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
@@ -93,7 +97,7 @@
 <img src="https://img.shields.io/github/followers/GamerNamless?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
 <img src="https://img.shields.io/badge/PUBLIC%20REPOS-6-6366f1?style=for-the-badge" alt="Public Repos" />
-<img src="https://img.shields.io/badge/ACTIVE%20DAYS-8-10b981?style=for-the-badge" alt="Active Days" />
+<img src="https://img.shields.io/badge/ACTIVE%20DAYS-7-10b981?style=for-the-badge" alt="Active Days" />
 <img src="https://img.shields.io/badge/ON%20GITHUB-314%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
 </div>

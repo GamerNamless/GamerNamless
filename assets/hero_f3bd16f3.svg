@@ -54,6 +54,9 @@
     .h-dot { transform-origin: 684px 30px; animation: pulseDot 2.2s ease-in-out infinite; }
   </style>
   <defs>
+    <clipPath id="heroClip">
+      <rect x="1" y="1" width="878" height="212" rx="16"/>
+    </clipPath>
     <linearGradient id="accentLine" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#22c55e"/>
       <stop offset="50%" stop-color="#0ea5e9"/>
@@ -65,8 +68,10 @@
   </defs>
 
   <rect x="1" y="1" width="878" height="212" rx="16" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
-  <rect x="2" y="2" width="876" height="210" rx="15" fill="url(#grid)"/>
-  <rect class="h-bar" x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
+  <g clip-path="url(#heroClip)">
+    <rect x="2" y="2" width="876" height="210" fill="url(#grid)"/>
+    <rect class="h-bar" x="1" y="1" width="878" height="4" fill="url(#accentLine)"/>
+  </g>
 
   <circle cx="760" cy="80" r="110" fill="#0ea5e9" opacity="0.06"/>
   <circle cx="140" cy="70" r="95" fill="#22c55e" opacity="0.05"/>
@@ -98,6 +103,6 @@
     <text x="436" y="181" fill="#d97706" font-weight="700">Python (34.9%)</text>
 
     <rect x="634" y="162" width="214" height="30" rx="8" fill="var(--pill-bg)" stroke="var(--border-soft)"/>
-    <text x="648" y="181" fill="var(--text-dim)" font-size="11">UPD: 13.12.2026 20:19 MSK</text>
+    <text x="648" y="181" fill="var(--text-dim)" font-size="11">UPD: 13.12.2026 20:22 MSK</text>
   </g>
 </svg>

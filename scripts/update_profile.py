@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -22,6 +23,7 @@ USERNAME = os.environ.get("GITHUB_ACTOR") or "GamerNamless"
 MSK_TZ = timezone(timedelta(hours=3))
 
 REPO_DISPLAY_DESC = {
+    "TrayMinimizer": "Кнопка «Свернуть в трей» в заголовке любых окон Windows 10/11",
     "ansi-studio": "Кроссплатформенный HiDPI-редактор 24-bit TrueColor графики для консоли",
     "TTL-custom": "Утилита для мгновенной смены TTL в Windows без перезагрузки системы",
     "Minecraft-Picture-Generator": "Нарезка картинок на 8×8 фрагменты скинов Minecraft для больших картин",
@@ -452,6 +454,9 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
     .h-dot {{ transform-origin: 684px 30px; animation: pulseDot 2.2s ease-in-out infinite; }}
   </style>
   <defs>
+    <clipPath id="heroClip">
+      <rect x="1" y="1" width="878" height="212" rx="16"/>
+    </clipPath>
     <linearGradient id="accentLine" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#22c55e"/>
       <stop offset="50%" stop-color="#0ea5e9"/>
@@ -463,8 +468,10 @@ def build_hero_svg(stats: dict[str, Any], now_msk: datetime) -> str:
   </defs>
 
   <rect x="1" y="1" width="878" height="212" rx="16" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.5"/>
-  <rect x="2" y="2" width="876" height="210" rx="15" fill="url(#grid)"/>
-  <rect class="h-bar" x="2" y="2" width="876" height="4" rx="2" fill="url(#accentLine)"/>
+  <g clip-path="url(#heroClip)">
+    <rect x="2" y="2" width="876" height="210" fill="url(#grid)"/>
+    <rect class="h-bar" x="1" y="1" width="878" height="4" fill="url(#accentLine)"/>
+  </g>
 
   <circle cx="760" cy="80" r="110" fill="#0ea5e9" opacity="0.06"/>
   <circle cx="140" cy="70" r="95" fill="#22c55e" opacity="0.05"/>
@@ -730,9 +737,16 @@ def build_project_card_svg(repo: dict[str, Any], index: int) -> str:
     .p-top {{ animation: accentGlow 3.6s ease-in-out {delay:.2f}s infinite; }}
     .p-dot {{ animation: dotPulse 3s ease-in-out {delay:.2f}s infinite; }}
   </style>
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="428" height="112" rx="12"/>
+    </clipPath>
+  </defs>
   <g class="p-wrap">
     <rect x="1" y="1" width="428" height="112" rx="12" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.4"/>
-    <rect class="p-top" x="1" y="1" width="428" height="3" rx="1.5" fill="{lcol}"/>
+    <g clip-path="url(#cardClip)">
+      <rect class="p-top" x="1" y="1" width="428" height="3.5" fill="{lcol}"/>
+    </g>
 
     <text x="18" y="30" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15.5" font-weight="700">{esc(name)}</text>
     <text x="412" y="29" text-anchor="end" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">upd {esc(pushed)}</text>
@@ -748,12 +762,23 @@ def build_project_card_svg(repo: dict[str, Any], index: int) -> str:
 """
 
 
-def build_projects_grid_markdown(repos: list[dict[str, Any]]) -> str:
+def write_hashed_svg(prefix: str, content: str, keep_files: set[str]) -> str:
+    """Write SVG with a short content hash in its filename so GitHub Camo CDN never serves stale cached SVGs."""
+    digest = hashlib.sha1(content.encode("utf-8")).hexdigest()[:8]
+    filename = f"{prefix}_{digest}.svg"
+    target = ASSETS_DIR / filename
+    if not target.exists():
+        target.write_text(content, encoding="utf-8", newline="\n")
+    keep_files.add(filename)
+    return filename
+
+
+def build_projects_grid_markdown(repos: list[dict[str, Any]], keep_files: set[str]) -> str:
     featured = [r for r in repos if r["name"].lower() != USERNAME.lower()][:4]
     cells: list[str] = []
     for idx, r in enumerate(featured):
-        svg_name = f"proj_{idx}.svg"
-        (ASSETS_DIR / svg_name).write_text(build_project_card_svg(r, idx), encoding="utf-8", newline="\n")
+        safe_name = re.sub(r"[^a-zA-Z0-9_-]+", "_", r["name"]).strip("_") or f"p{idx}"
+        svg_name = write_hashed_svg(f"proj_{safe_name}", build_project_card_svg(r, idx), keep_files)
         cells.append(
             f'<a href="{r["url"]}"><img src="assets/{svg_name}" alt="{esc(r["name"])}" width="49%" /></a>'
         )
@@ -882,25 +907,36 @@ def main() -> None:
 
     now_msk = datetime.now(MSK_TZ)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    (ASSETS_DIR / "hero.svg").write_text(build_hero_svg(stats, now_msk), encoding="utf-8", newline="\n")
-    (ASSETS_DIR / "stats.svg").write_text(build_stats_svg(stats, langs), encoding="utf-8", newline="\n")
-    (ASSETS_DIR / "heatmap.svg").write_text(
+    keep_files: set[str] = set()
+
+    hero_file = write_hashed_svg("hero", build_hero_svg(stats, now_msk), keep_files)
+    stats_file = write_hashed_svg("stats", build_stats_svg(stats, langs), keep_files)
+    heatmap_file = write_hashed_svg(
+        "heatmap",
         build_heatmap_svg(weeks, stats["total_contributions"], active_days),
-        encoding="utf-8",
-        newline="\n",
+        keep_files,
     )
+    projects_md = build_projects_grid_markdown(repos, keep_files)
 
-    # Remove legacy combined projects.svg if present
-    legacy_proj = ASSETS_DIR / "projects.svg"
-    if legacy_proj.exists():
-        legacy_proj.unlink()
-
-    projects_md = build_projects_grid_markdown(repos)
+    # Remove stale SVG files from previous runs so assets/ stays clean.
+    for old_svg in ASSETS_DIR.glob("*.svg"):
+        if old_svg.name not in keep_files:
+            old_svg.unlink()
 
     if README_PATH.exists():
         readme = README_PATH.read_text(encoding="utf-8")
+        readme = replace_block(readme, "AUTO_HERO", f'<img src="assets/{hero_file}" alt="{esc(USERNAME)} Hero Banner" width="100%" />')
         readme = replace_block(readme, "AUTO_VIEWS_DAILY", build_daily_views_markdown(now_msk))
         readme = replace_block(readme, "AUTO_TECH", build_tech_markdown(recent_techs))
+        readme = replace_block(
+            readme,
+            "AUTO_STATS",
+            '<div align="center">\n\n'
+            f'<img src="assets/{stats_file}" alt="GitHub Live Stats" width="100%" />\n\n'
+            '<br /><br />\n\n'
+            f'<img src="assets/{heatmap_file}" alt="Contribution Activity Calendar" width="100%" />\n\n'
+            '</div>',
+        )
         readme = replace_block(readme, "AUTO_PROJECTS", projects_md)
         readme = replace_block(readme, "AUTO_ACTIVITY", build_activity_markdown(events, repos, now_msk))
         readme = replace_block(readme, "AUTO_FOOTER_STATS", build_footer_stats_markdown(stats, user.get("createdAt"), now_msk))
