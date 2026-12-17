@@ -65,7 +65,7 @@
   <g class="s-tile" style="animation-delay:0.00s">
     <rect x="28" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="40" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
-    <text x="40" y="99" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">69</text>
+    <text x="40" y="99" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">77</text>
   </g>
   <g class="s-tile" style="animation-delay:0.05s">
     <rect x="166" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
