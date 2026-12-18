@@ -1,13 +1,13 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_c3091896.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_500883a3.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
 
 <!-- AUTO_VIEWS_DAILY:START -->
-<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-17&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
+<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-18&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
 <a href="https://github.com/GamerNamless?tab=repositories"><img src="https://img.shields.io/badge/GitHub-GamerNamless-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
 <!-- AUTO_VIEWS_DAILY:END -->
 
@@ -52,7 +52,7 @@
 
 <br /><br />
 
-<img src="assets/heatmap_e2390e63.svg" alt="Contribution Activity Calendar" width="100%" />
+<img src="assets/heatmap_a25ce211.svg" alt="Contribution Activity Calendar" width="100%" />
 
 </div>
 <!-- AUTO_STATS:END -->
@@ -83,7 +83,7 @@
 | `13.12.2026` | Создан `branch` **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Инициализация / новая ветка |
 | `13.12.2026` | Push в **[GamerNamless](https://github.com/GamerNamless/GamerNamless)** | Обновление кода |
 
-<sub>Последнее автообновление данных: **17.12.2026 22:34 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **18.12.2026 03:17 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---

@@ -429,6 +429,7 @@
   <rect class="hm-active" style="animation-delay:0.92s" x="821" y="96" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-15: 8 вклад(ов)</title></rect>
   <rect class="hm-active" style="animation-delay:1.06s" x="821" y="111" width="12" height="12" rx="2.5" fill="#39d353" stroke="#39d353" stroke-width="0.6"><title>2026-12-16: 20 вклад(ов)</title></rect>
   <rect class="hm-active" style="animation-delay:1.20s" x="821" y="126" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-17: 10 вклад(ов)</title></rect>
+  <rect x="821" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   </g>
 
   <text x="26" y="192" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
