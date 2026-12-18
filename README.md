@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_500883a3.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_14698c4f.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -83,7 +83,7 @@
 | `13.12.2026` | Создан `branch` **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Инициализация / новая ветка |
 | `13.12.2026` | Push в **[GamerNamless](https://github.com/GamerNamless/GamerNamless)** | Обновление кода |
 
-<sub>Последнее автообновление данных: **18.12.2026 03:17 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **18.12.2026 12:15 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
