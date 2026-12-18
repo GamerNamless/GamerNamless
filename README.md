@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_14698c4f.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_8e23e4a0.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -83,7 +83,7 @@
 | `13.12.2026` | Создан `branch` **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Инициализация / новая ветка |
 | `13.12.2026` | Push в **[GamerNamless](https://github.com/GamerNamless/GamerNamless)** | Обновление кода |
 
-<sub>Последнее автообновление данных: **18.12.2026 12:15 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **18.12.2026 22:33 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
@@ -98,7 +98,7 @@
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
 <img src="https://img.shields.io/badge/PUBLIC%20REPOS-6-6366f1?style=for-the-badge" alt="Public Repos" />
 <img src="https://img.shields.io/badge/ACTIVE%20DAYS-11-10b981?style=for-the-badge" alt="Active Days" />
-<img src="https://img.shields.io/badge/ON%20GITHUB-319%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
+<img src="https://img.shields.io/badge/ON%20GITHUB-320%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
 </div>
 <!-- AUTO_FOOTER_STATS:END -->
