@@ -1,13 +1,13 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_095a50c1.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_968cc763.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
 
 <!-- AUTO_VIEWS_DAILY:START -->
-<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-19&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
+<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-20&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
 <a href="https://github.com/GamerNamless?tab=repositories"><img src="https://img.shields.io/badge/GitHub-GamerNamless-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
 <!-- AUTO_VIEWS_DAILY:END -->
 
@@ -48,11 +48,11 @@
 <!-- AUTO_STATS:START -->
 <div align="center">
 
-<img src="assets/stats_e6e66edc.svg" alt="GitHub Live Stats" width="100%" />
+<img src="assets/stats_5b1ebf26.svg" alt="GitHub Live Stats" width="100%" />
 
 <br /><br />
 
-<img src="assets/heatmap_fdd1c719.svg" alt="Contribution Activity Calendar" width="100%" />
+<img src="assets/heatmap_45534c77.svg" alt="Contribution Activity Calendar" width="100%" />
 
 </div>
 <!-- AUTO_STATS:END -->
@@ -64,9 +64,9 @@
 <!-- AUTO_PROJECTS:START -->
 <div align="center">
 
-<a href="https://github.com/GamerNamless/TrayMinimizer"><img src="assets/proj_TrayMinimizer_7979743e.svg" alt="TrayMinimizer" width="49%" /></a> <a href="https://github.com/GamerNamless/ansi-studio"><img src="assets/proj_ansi-studio_25be478a.svg" alt="ansi-studio" width="49%" /></a>
+<a href="https://github.com/GamerNamless/t605-studio"><img src="assets/proj_t605-studio_757d509f.svg" alt="t605-studio" width="49%" /></a> <a href="https://github.com/GamerNamless/TrayMinimizer"><img src="assets/proj_TrayMinimizer_42d001db.svg" alt="TrayMinimizer" width="49%" /></a>
 
-<a href="https://github.com/GamerNamless/TTL-custom"><img src="assets/proj_TTL-custom_3e731ce9.svg" alt="TTL-custom" width="49%" /></a> <a href="https://github.com/GamerNamless/StreamHub"><img src="assets/proj_StreamHub_7cdb02b4.svg" alt="StreamHub" width="49%" /></a>
+<a href="https://github.com/GamerNamless/ansi-studio"><img src="assets/proj_ansi-studio_04b5f0e3.svg" alt="ansi-studio" width="49%" /></a> <a href="https://github.com/GamerNamless/TTL-custom"><img src="assets/proj_TTL-custom_54e8e46b.svg" alt="TTL-custom" width="49%" /></a>
 
 </div>
 <!-- AUTO_PROJECTS:END -->
@@ -78,12 +78,12 @@
 <!-- AUTO_ACTIVITY:START -->
 | Дата (MSK) | Событие | Детали |
 |---|---|---|
+| `20.12.2026` | Релиз **[t605-studio](https://github.com/GamerNamless/t605-studio)** | `v1.0.0` |
 | `13.12.2026` | Создан `branch` **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** | Инициализация / новая ветка |
 | `13.12.2026` | Push в **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Обновление кода |
 | `13.12.2026` | Создан `branch` **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Инициализация / новая ветка |
-| `13.12.2026` | Push в **[GamerNamless](https://github.com/GamerNamless/GamerNamless)** | Обновление кода |
 
-<sub>Последнее автообновление данных: **19.12.2026 22:00 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **20.12.2026 02:45 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
@@ -96,7 +96,7 @@
 <img src="https://komarev.com/ghpvc/?username=GamerNamless&color=22c55e&style=for-the-badge&label=TOTAL+VIEWS" alt="Total Profile Views" />
 <img src="https://img.shields.io/github/followers/GamerNamless?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
-<img src="https://img.shields.io/badge/PUBLIC%20REPOS-6-6366f1?style=for-the-badge" alt="Public Repos" />
+<img src="https://img.shields.io/badge/PUBLIC%20REPOS-7-6366f1?style=for-the-badge" alt="Public Repos" />
 <img src="https://img.shields.io/badge/ACTIVE%20DAYS-12-10b981?style=for-the-badge" alt="Active Days" />
 <img src="https://img.shields.io/badge/ON%20GITHUB-321%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
