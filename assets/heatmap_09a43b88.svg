@@ -48,7 +48,7 @@
   <rect x="1" y="1" width="878" height="206" rx="14" fill="var(--card-bg)" stroke="var(--border)" stroke-width="1.4"/>
 
   <text x="26" y="34" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Календарь активности</text>
-  <text x="852" y="34" text-anchor="end" fill="#16a34a" font-family="'Cascadia Mono',monospace" font-size="11.5" font-weight="700">95 вкладов · 13 активных дн. за год</text>
+  <text x="852" y="34" text-anchor="end" fill="#16a34a" font-family="'Cascadia Mono',monospace" font-size="11.5" font-weight="700">99 вкладов · 14 активных дн. за год</text>
 
   <text x="56" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Дек</text>
   <text x="71" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Янв</text>
@@ -425,7 +425,7 @@
   <rect x="806" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect class="hm-active" style="animation-delay:1.16s" x="806" y="156" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-19: 6 вклад(ов)</title></rect>
   <rect class="hm-active" style="animation-delay:0.64s" x="821" y="66" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-20: 2 вклад(ов)</title></rect>
-  <rect x="821" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:0.78s" x="821" y="81" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-21: 4 вклад(ов)</title></rect>
   </g>
 
   <text x="26" y="192" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
