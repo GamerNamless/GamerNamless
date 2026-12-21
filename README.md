@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_7dad44be.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_4a6c9fd7.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -83,7 +83,7 @@
 | `13.12.2026` | Создан `branch` **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** | Инициализация / новая ветка |
 | `13.12.2026` | Push в **[TrayMinimizer](https://github.com/GamerNamless/TrayMinimizer)** | Обновление кода |
 
-<sub>Последнее автообновление данных: **21.12.2026 03:15 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **21.12.2026 13:12 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
