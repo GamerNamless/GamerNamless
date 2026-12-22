@@ -47,8 +47,8 @@
       50% { opacity: 0.5; }
     }
     .p-wrap { opacity: 1; }
-    .p-top { animation: accentGlow 3.6s ease-in-out 0.00s infinite; }
-    .p-dot { animation: dotPulse 3s ease-in-out 0.00s infinite; }
+    .p-top { animation: accentGlow 3.6s ease-in-out 0.08s infinite; }
+    .p-dot { animation: dotPulse 3s ease-in-out 0.08s infinite; }
   </style>
   <defs>
     <clipPath id="cardClip">
