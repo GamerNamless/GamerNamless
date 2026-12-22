@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_bf405136.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_cf5b4dec.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -52,7 +52,7 @@
 
 <br /><br />
 
-<img src="assets/heatmap_09a43b88.svg" alt="Contribution Activity Calendar" width="100%" />
+<img src="assets/heatmap_14870059.svg" alt="Contribution Activity Calendar" width="100%" />
 
 </div>
 <!-- AUTO_STATS:END -->
@@ -83,7 +83,7 @@
 | `20.12.2026` | Релиз **[t605-studio](https://github.com/GamerNamless/t605-studio)** | `v1.0.0` |
 | `13.12.2026` | Создан `branch` **[ansi-studio](https://github.com/GamerNamless/ansi-studio)** | Инициализация / новая ветка |
 
-<sub>Последнее автообновление данных: **22.12.2026 01:25 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **22.12.2026 12:54 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
