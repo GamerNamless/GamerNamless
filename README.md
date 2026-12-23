@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_398ba89d.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_dc6b37dd.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -84,7 +84,7 @@
 | `22.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v1.5.0` |
 | `22.12.2026` | Создан `branch` **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Инициализация / новая ветка |
 
-<sub>Последнее автообновление данных: **23.12.2026 12:39 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **23.12.2026 23:28 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
@@ -99,7 +99,7 @@
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
 <img src="https://img.shields.io/badge/PUBLIC%20REPOS-8-6366f1?style=for-the-badge" alt="Public Repos" />
 <img src="https://img.shields.io/badge/ACTIVE%20DAYS-15-10b981?style=for-the-badge" alt="Active Days" />
-<img src="https://img.shields.io/badge/ON%20GITHUB-324%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
+<img src="https://img.shields.io/badge/ON%20GITHUB-325%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
 </div>
 <!-- AUTO_FOOTER_STATS:END -->
