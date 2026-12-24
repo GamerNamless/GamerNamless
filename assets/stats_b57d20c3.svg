@@ -65,17 +65,17 @@
   <g class="s-tile" style="animation-delay:0.00s">
     <rect x="28" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="40" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ВСЕГО ВКЛАДОВ</text>
-    <text x="40" y="99" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">104</text>
+    <text x="40" y="99" fill="var(--accent-blue)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">110</text>
   </g>
   <g class="s-tile" style="animation-delay:0.05s">
     <rect x="166" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="178" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">КОММИТЫ (ГОД)</text>
-    <text x="178" y="99" fill="#16a34a" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">37</text>
+    <text x="178" y="99" fill="#16a34a" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">43</text>
   </g>
   <g class="s-tile" style="animation-delay:0.10s">
     <rect x="304" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="316" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ТЕКУЩИЙ СТРИК</text>
-    <text x="316" y="99" fill="#d97706" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">0 дн.</text>
+    <text x="316" y="99" fill="#d97706" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
   </g>
   <g class="s-tile" style="animation-delay:0.15s">
     <rect x="28" y="120" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
@@ -90,7 +90,7 @@
   <g class="s-tile" style="animation-delay:0.25s">
     <rect x="304" y="120" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="316" y="140" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">АКТИВНЫХ ДНЕЙ</text>
-    <text x="316" y="163" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">15</text>
+    <text x="316" y="163" fill="#22c55e" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">16</text>
   </g>
 
   <text x="472" y="36" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Языки программирования</text>
@@ -98,39 +98,39 @@
 
   <rect x="472" y="60" width="378" height="12" rx="6" fill="var(--track-bg)"/>
   <g class="l-stack" clip-path="url(#langBarClip)">
-  <rect x="472.0" y="60" width="214.6" height="12" fill="#00B4AB"/>
-  <rect x="686.6" y="60" width="85.4" height="12" fill="#7355dd"/>
-  <rect x="772.0" y="60" width="27.2" height="12" fill="#3572A5"/>
-  <rect x="799.2" y="60" width="14.8" height="12" fill="#e34c26"/>
-  <rect x="814.0" y="60" width="9.0" height="12" fill="#f1e05a"/>
-  <rect x="823.0" y="60" width="27.0" height="12" fill="#64748b"/>
+  <rect x="472.0" y="60" width="232.0" height="12" fill="#00B4AB"/>
+  <rect x="704.0" y="60" width="75.3" height="12" fill="#7355dd"/>
+  <rect x="779.3" y="60" width="21.8" height="12" fill="#3572A5"/>
+  <rect x="801.1" y="60" width="11.9" height="12" fill="#e34c26"/>
+  <rect x="813.0" y="60" width="10.1" height="12" fill="#f34b7d"/>
+  <rect x="823.1" y="60" width="26.9" height="12" fill="#64748b"/>
   </g>
 
   <circle cx="480" cy="96" r="5" fill="#00B4AB"/>
   <text x="495" y="100" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">Dart</text>
   <rect x="602" y="91" width="185" height="8" rx="4" fill="var(--track-bg)"/>
-  <rect class="l-bar" style="animation-delay:0.00s" x="602" y="91" width="105" height="8" rx="4" fill="#00B4AB"/>
-  <text x="848" y="100" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">56.8%</text>
+  <rect class="l-bar" style="animation-delay:0.00s" x="602" y="91" width="114" height="8" rx="4" fill="#00B4AB"/>
+  <text x="848" y="100" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">61.4%</text>
   <circle cx="480" cy="120" r="5" fill="#7355dd"/>
   <text x="495" y="124" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">C#</text>
   <rect x="602" y="115" width="185" height="8" rx="4" fill="var(--track-bg)"/>
-  <rect class="l-bar" style="animation-delay:0.07s" x="602" y="115" width="42" height="8" rx="4" fill="#7355dd"/>
-  <text x="848" y="124" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">22.6%</text>
+  <rect class="l-bar" style="animation-delay:0.07s" x="602" y="115" width="37" height="8" rx="4" fill="#7355dd"/>
+  <text x="848" y="124" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">19.9%</text>
   <circle cx="480" cy="144" r="5" fill="#3572A5"/>
   <text x="495" y="148" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">Python</text>
   <rect x="602" y="139" width="185" height="8" rx="4" fill="var(--track-bg)"/>
-  <rect class="l-bar" style="animation-delay:0.14s" x="602" y="139" width="13" height="8" rx="4" fill="#3572A5"/>
-  <text x="848" y="148" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">7.2%</text>
+  <rect class="l-bar" style="animation-delay:0.14s" x="602" y="139" width="11" height="8" rx="4" fill="#3572A5"/>
+  <text x="848" y="148" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">5.8%</text>
   <circle cx="480" cy="168" r="5" fill="#e34c26"/>
   <text x="495" y="172" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">HTML</text>
   <rect x="602" y="163" width="185" height="8" rx="4" fill="var(--track-bg)"/>
-  <rect class="l-bar" style="animation-delay:0.21s" x="602" y="163" width="7" height="8" rx="4" fill="#e34c26"/>
-  <text x="848" y="172" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">3.9%</text>
-  <circle cx="480" cy="192" r="5" fill="#f1e05a"/>
-  <text x="495" y="196" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">JavaScript</text>
+  <rect class="l-bar" style="animation-delay:0.21s" x="602" y="163" width="6" height="8" rx="4" fill="#e34c26"/>
+  <text x="848" y="172" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">3.1%</text>
+  <circle cx="480" cy="192" r="5" fill="#f34b7d"/>
+  <text x="495" y="196" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">C++</text>
   <rect x="602" y="187" width="185" height="8" rx="4" fill="var(--track-bg)"/>
-  <rect class="l-bar" style="animation-delay:0.28s" x="602" y="187" width="6" height="8" rx="4" fill="#f1e05a"/>
-  <text x="848" y="196" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">2.4%</text>
+  <rect class="l-bar" style="animation-delay:0.28s" x="602" y="187" width="6" height="8" rx="4" fill="#f34b7d"/>
+  <text x="848" y="196" text-anchor="end" fill="var(--text-muted)" font-family="'Cascadia Mono',monospace" font-size="11.5">2.7%</text>
   <circle cx="480" cy="216" r="5" fill="#64748b"/>
   <text x="495" y="220" fill="var(--text-mid)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="12.5" font-weight="600">Other</text>
   <rect x="602" y="211" width="185" height="8" rx="4" fill="var(--track-bg)"/>
