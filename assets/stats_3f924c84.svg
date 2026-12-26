@@ -75,7 +75,7 @@
   <g class="s-tile" style="animation-delay:0.10s">
     <rect x="304" y="56" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
     <text x="316" y="76" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="9.5" font-weight="700">ТЕКУЩИЙ СТРИК</text>
-    <text x="316" y="99" fill="#d97706" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">1 дн.</text>
+    <text x="316" y="99" fill="#d97706" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="18" font-weight="800">0 дн.</text>
   </g>
   <g class="s-tile" style="animation-delay:0.15s">
     <rect x="28" y="120" width="128" height="54" rx="8" fill="var(--tile-bg)" stroke="var(--border-soft)"/>
