@@ -50,19 +50,18 @@
   <text x="26" y="34" fill="var(--text-hi)" font-family="'Segoe UI','DejaVu Sans',sans-serif" font-size="15" font-weight="700">Календарь активности</text>
   <text x="852" y="34" text-anchor="end" fill="#16a34a" font-family="'Cascadia Mono',monospace" font-size="11.5" font-weight="700">110 вкладов · 16 активных дн. за год</text>
 
-  <text x="56" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Дек</text>
-  <text x="71" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Янв</text>
-  <text x="131" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Фев</text>
-  <text x="191" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Мар</text>
-  <text x="266" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Апр</text>
-  <text x="326" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Май</text>
-  <text x="401" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Июн</text>
-  <text x="461" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Июл</text>
-  <text x="521" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Авг</text>
-  <text x="596" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Сен</text>
-  <text x="656" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Окт</text>
-  <text x="716" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ноя</text>
-  <text x="791" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Дек</text>
+  <text x="56" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Янв</text>
+  <text x="116" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Фев</text>
+  <text x="176" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Мар</text>
+  <text x="251" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Апр</text>
+  <text x="311" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Май</text>
+  <text x="386" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Июн</text>
+  <text x="446" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Июл</text>
+  <text x="506" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Авг</text>
+  <text x="581" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Сен</text>
+  <text x="641" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Окт</text>
+  <text x="701" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ноя</text>
+  <text x="776" y="55" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Дек</text>
   <text x="26" y="91" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Пн</text>
   <text x="26" y="121" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ср</text>
   <text x="26" y="151" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Пт</text>
@@ -95,14 +94,14 @@
   <rect x="101" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="101" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="101" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="116" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:1.28s" x="116" y="66" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-02-01: 1 вклад(ов)</title></rect>
   <rect x="116" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="116" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="116" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="116" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="116" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="116" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:1.60s" x="131" y="66" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-02-01: 1 вклад(ов)</title></rect>
+  <rect x="131" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="131" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="131" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="131" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
@@ -326,44 +325,44 @@
   <rect x="596" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="596" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="596" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="611" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:0.64s" x="611" y="66" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-09-20: 10 вклад(ов)</title></rect>
   <rect x="611" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="611" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="611" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="611" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="611" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="611" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:0.96s" x="626" y="66" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-09-20: 10 вклад(ов)</title></rect>
+  <rect x="626" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="626" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="626" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="626" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="626" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="626" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="626" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="641" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:1.28s" x="641" y="66" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-10-04: 8 вклад(ов)</title></rect>
   <rect x="641" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="641" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="641" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="641" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="641" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="641" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:1.60s" x="656" y="66" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-10-04: 8 вклад(ов)</title></rect>
+  <rect x="656" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="656" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="656" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="656" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:2.02s" x="656" y="111" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-10-14: 2 вклад(ов)</title></rect>
   <rect x="656" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="656" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="656" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="671" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="671" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="671" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:2.34s" x="671" y="111" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-10-14: 2 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:2.20s" x="671" y="96" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-10-20: 4 вклад(ов)</title></rect>
+  <rect x="671" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="671" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="671" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="671" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="686" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="686" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:0.28s" x="686" y="96" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-10-20: 4 вклад(ов)</title></rect>
+  <rect x="686" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="686" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="686" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="686" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
@@ -401,36 +400,30 @@
   <rect x="761" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="761" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="761" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="761" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="761" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:2.30s" x="761" y="141" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-04: 1 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:2.44s" x="761" y="156" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-05: 3 вклад(ов)</title></rect>
   <rect x="776" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="776" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="776" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="776" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="776" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:2.62s" x="776" y="141" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-04: 1 вклад(ов)</title></rect>
-  <rect class="hm-active" style="animation-delay:2.76s" x="776" y="156" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-05: 3 вклад(ов)</title></rect>
-  <rect x="791" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect x="776" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect x="776" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:0.00s" x="791" y="66" width="12" height="12" rx="2.5" fill="#39d353" stroke="#39d353" stroke-width="0.6"><title>2026-12-13: 20 вклад(ов)</title></rect>
   <rect x="791" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="791" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="791" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="791" y="126" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:0.28s" x="791" y="96" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-15: 8 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:0.42s" x="791" y="111" width="12" height="12" rx="2.5" fill="#39d353" stroke="#39d353" stroke-width="0.6"><title>2026-12-16: 20 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:0.56s" x="791" y="126" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-17: 10 вклад(ов)</title></rect>
   <rect x="791" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="791" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:0.32s" x="806" y="66" width="12" height="12" rx="2.5" fill="#39d353" stroke="#39d353" stroke-width="0.6"><title>2026-12-13: 20 вклад(ов)</title></rect>
-  <rect x="806" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:0.60s" x="806" y="96" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-15: 8 вклад(ов)</title></rect>
-  <rect class="hm-active" style="animation-delay:0.74s" x="806" y="111" width="12" height="12" rx="2.5" fill="#39d353" stroke="#39d353" stroke-width="0.6"><title>2026-12-16: 20 вклад(ов)</title></rect>
-  <rect class="hm-active" style="animation-delay:0.88s" x="806" y="126" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-17: 10 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:0.84s" x="791" y="156" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-19: 6 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:0.32s" x="806" y="66" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-20: 2 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:0.46s" x="806" y="81" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-21: 4 вклад(ов)</title></rect>
+  <rect class="hm-active" style="animation-delay:0.60s" x="806" y="96" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-22: 5 вклад(ов)</title></rect>
+  <rect x="806" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect class="hm-active" style="animation-delay:0.88s" x="806" y="126" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-24: 6 вклад(ов)</title></rect>
   <rect x="806" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:1.16s" x="806" y="156" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-19: 6 вклад(ов)</title></rect>
-  <rect class="hm-active" style="animation-delay:0.64s" x="821" y="66" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-20: 2 вклад(ов)</title></rect>
-  <rect class="hm-active" style="animation-delay:0.78s" x="821" y="81" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-21: 4 вклад(ов)</title></rect>
-  <rect class="hm-active" style="animation-delay:0.92s" x="821" y="96" width="12" height="12" rx="2.5" fill="#0e4429" stroke="#0e4429" stroke-width="0.6"><title>2026-12-22: 5 вклад(ов)</title></rect>
-  <rect x="821" y="111" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect class="hm-active" style="animation-delay:1.20s" x="821" y="126" width="12" height="12" rx="2.5" fill="#006d32" stroke="#006d32" stroke-width="0.6"><title>2026-12-24: 6 вклад(ов)</title></rect>
-  <rect x="821" y="141" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
-  <rect x="821" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect x="806" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect x="821" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   </g>
 
   <text x="26" y="192" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
