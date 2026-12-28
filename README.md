@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_1568b484.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_84f775ce.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -84,7 +84,7 @@
 | `24.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
 | `22.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
 
-<sub>Последнее автообновление данных: **28.12.2026 03:43 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **28.12.2026 13:57 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
