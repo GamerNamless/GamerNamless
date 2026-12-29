@@ -1,13 +1,13 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_6fcc5414.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_bf3c62bd.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
 
 <!-- AUTO_VIEWS_DAILY:START -->
-<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-29&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
+<img src="https://komarev.com/ghpvc/?username=GamerNamless-2026-12-30&color=0ea5e9&style=for-the-badge&label=PROFILE+VIEWS+(24H)" alt="Profile Views 24h" />
 <a href="https://github.com/GamerNamless?tab=repositories"><img src="https://img.shields.io/badge/GitHub-GamerNamless-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
 <!-- AUTO_VIEWS_DAILY:END -->
 
@@ -27,11 +27,11 @@
 <!-- AUTO_TECH:START -->
 <div align="center">
 
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
-![Batchfile](https://img.shields.io/badge/Windows%20CMD-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Batchfile](https://img.shields.io/badge/Windows%20CMD-4D4D4D?style=for-the-badge&logo=windows-terminal&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Shell](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
 ![PySide6](https://img.shields.io/badge/PySide6%20Qt6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
@@ -48,11 +48,11 @@
 <!-- AUTO_STATS:START -->
 <div align="center">
 
-<img src="assets/stats_3f924c84.svg" alt="GitHub Live Stats" width="100%" />
+<img src="assets/stats_f45f2774.svg" alt="GitHub Live Stats" width="100%" />
 
 <br /><br />
 
-<img src="assets/heatmap_87f5a126.svg" alt="Contribution Activity Calendar" width="100%" />
+<img src="assets/heatmap_00135d9e.svg" alt="Contribution Activity Calendar" width="100%" />
 
 </div>
 <!-- AUTO_STATS:END -->
@@ -64,7 +64,7 @@
 <!-- AUTO_PROJECTS:START -->
 <div align="center">
 
-<a href="https://github.com/GamerNamless/t605-studio"><img src="assets/proj_t605-studio_05826c6d.svg" alt="t605-studio" width="49%" /></a> <a href="https://github.com/GamerNamless/OpenDeckMusic"><img src="assets/proj_OpenDeckMusic_480c44ca.svg" alt="OpenDeckMusic" width="49%" /></a>
+<a href="https://github.com/GamerNamless/OpenDeckMusic"><img src="assets/proj_OpenDeckMusic_9ac73498.svg" alt="OpenDeckMusic" width="49%" /></a> <a href="https://github.com/GamerNamless/t605-studio"><img src="assets/proj_t605-studio_633fdf80.svg" alt="t605-studio" width="49%" /></a>
 
 <a href="https://github.com/GamerNamless/TrayMinimizer"><img src="assets/proj_TrayMinimizer_c1454939.svg" alt="TrayMinimizer" width="49%" /></a> <a href="https://github.com/GamerNamless/ansi-studio"><img src="assets/proj_ansi-studio_021651c5.svg" alt="ansi-studio" width="49%" /></a>
 
@@ -78,13 +78,13 @@
 <!-- AUTO_ACTIVITY:START -->
 | Дата (MSK) | Событие | Детали |
 |---|---|---|
-| `24.12.2026` | Релиз **[t605-studio](https://github.com/GamerNamless/t605-studio)** | `v1.2.0` |
-| `24.12.2026` | Релиз **[t605-studio](https://github.com/GamerNamless/t605-studio)** | `v1.1.0` |
-| `24.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
-| `24.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
-| `22.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
+| `30.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v2.0.1` |
+| `29.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v2.0.0` |
+| `29.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v1.9.0` |
+| `29.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v1.8.2` |
+| `29.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v1.8.1` |
 
-<sub>Последнее автообновление данных: **29.12.2026 13:32 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **30.12.2026 00:45 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
@@ -98,8 +98,8 @@
 <img src="https://img.shields.io/github/followers/GamerNamless?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
 <img src="https://img.shields.io/badge/PUBLIC%20REPOS-8-6366f1?style=for-the-badge" alt="Public Repos" />
-<img src="https://img.shields.io/badge/ACTIVE%20DAYS-16-10b981?style=for-the-badge" alt="Active Days" />
-<img src="https://img.shields.io/badge/ON%20GITHUB-330%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
+<img src="https://img.shields.io/badge/ACTIVE%20DAYS-17-10b981?style=for-the-badge" alt="Active Days" />
+<img src="https://img.shields.io/badge/ON%20GITHUB-331%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
 </div>
 <!-- AUTO_FOOTER_STATS:END -->
