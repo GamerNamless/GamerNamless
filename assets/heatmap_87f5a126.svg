@@ -425,6 +425,7 @@
   <rect x="806" y="156" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="821" y="66" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   <rect x="821" y="81" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
+  <rect x="821" y="96" width="12" height="12" rx="2.5" fill="var(--hm-empty)" stroke="var(--hm-empty-stroke)" stroke-width="0.6"/>
   </g>
 
   <text x="26" y="192" fill="var(--text-dim)" font-family="'Cascadia Mono',monospace" font-size="10.5">Ежедневная активность по вкладам за последние 52 недели</text>
