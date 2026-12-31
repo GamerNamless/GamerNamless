@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- AUTO_HERO:START -->
-<img src="assets/hero_9b5f9d23.svg" alt="GamerNamless Hero Banner" width="100%" />
+<img src="assets/hero_090b2a4e.svg" alt="GamerNamless Hero Banner" width="100%" />
 <!-- AUTO_HERO:END -->
 
 <br /><br />
@@ -48,11 +48,11 @@
 <!-- AUTO_STATS:START -->
 <div align="center">
 
-<img src="assets/stats_59c46e01.svg" alt="GitHub Live Stats" width="100%" />
+<img src="assets/stats_250028a0.svg" alt="GitHub Live Stats" width="100%" />
 
 <br /><br />
 
-<img src="assets/heatmap_cc7f1f01.svg" alt="Contribution Activity Calendar" width="100%" />
+<img src="assets/heatmap_b2085ffc.svg" alt="Contribution Activity Calendar" width="100%" />
 
 </div>
 <!-- AUTO_STATS:END -->
@@ -78,13 +78,13 @@
 <!-- AUTO_ACTIVITY:START -->
 | Дата (MSK) | Событие | Детали |
 |---|---|---|
+| `30.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
 | `29.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
 | `29.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
 | `29.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
 | `29.12.2026` | Push в **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | Обновление кода |
-| `30.12.2026` | Релиз **[OpenDeckMusic](https://github.com/GamerNamless/OpenDeckMusic)** | `v2.0.1` |
 
-<sub>Последнее автообновление данных: **31.12.2026 02:33 MSK** (GitHub Actions)</sub>
+<sub>Последнее автообновление данных: **31.12.2026 13:21 MSK** (GitHub Actions)</sub>
 <!-- AUTO_ACTIVITY:END -->
 
 ---
@@ -98,7 +98,7 @@
 <img src="https://img.shields.io/github/followers/GamerNamless?label=FOLLOWERS&style=for-the-badge&color=0ea5e9" alt="Followers" />
 <img src="https://img.shields.io/github/stars/GamerNamless?affiliations=OWNER&label=STARS&style=for-the-badge&color=f59e0b" alt="Total Stars" />
 <img src="https://img.shields.io/badge/PUBLIC%20REPOS-8-6366f1?style=for-the-badge" alt="Public Repos" />
-<img src="https://img.shields.io/badge/ACTIVE%20DAYS-18-10b981?style=for-the-badge" alt="Active Days" />
+<img src="https://img.shields.io/badge/ACTIVE%20DAYS-19-10b981?style=for-the-badge" alt="Active Days" />
 <img src="https://img.shields.io/badge/ON%20GITHUB-332%20DAYS%20(since%202026)-334155?style=for-the-badge" alt="On GitHub" />
 
 </div>
