@@ -103,6 +103,6 @@
     <text x="436" y="181" fill="#d97706" font-weight="700">Dart (66.7%)</text>
 
     <rect x="634" y="162" width="214" height="30" rx="8" fill="var(--pill-bg)" stroke="var(--border-soft)"/>
-    <text x="648" y="181" fill="var(--text-dim)" font-size="11">UPD: 02.01.2027 00:37 MSK</text>
+    <text x="648" y="181" fill="var(--text-dim)" font-size="11">UPD: 02.01.2027 12:58 MSK</text>
   </g>
 </svg>
